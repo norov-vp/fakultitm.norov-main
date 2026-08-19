@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="uz" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sun'iy intellekt va raqamli texnologiyalar fakulteti</title>
+    <title>Sun'iy intellekt va raqamli texnologiyalar fakulteti - SamDU</title>
     
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -19,7 +19,7 @@
 </head>
 <body>
 
-    <!-- ===== PRELOADER ANIMATION ===== -->
+    <!-- ===== PRELOADER ===== -->
     <div id="preloader">
         <div class="preloader-container">
             <div class="preloader-logo">
@@ -31,11 +31,12 @@
                 <div class="ring" style="animation-delay: 0.8s;"></div>
             </div>
             <div class="preloader-text">
+                <span>S</span><span>a</span><span>m</span><span>D</span><span>U</span>
+                <span style="color: var(--accent);">•</span>
                 <span>F</span><span>a</span><span>k</span><span>u</span><span>l</span><span>t</span><span>e</span><span>t</span>
-                <span>i</span><span>m</span>
             </div>
             <div class="preloader-bar">
-                <div class="preloader-progress" id="preloaderProgress"></div>
+                <div class="preloader-progress"></div>
             </div>
         </div>
     </div>
@@ -43,10 +44,19 @@
     <!-- ===== PROGRESS BAR ===== -->
     <div id="progress-bar"></div>
 
-    <!-- ===== DARK MODE TOGGLE ===== -->
-    <button id="darkModeToggle" class="dark-toggle" aria-label="Dark mode">
-        <i class="fas fa-moon"></i>
-    </button>
+    <!-- ===== CONTROLS ===== -->
+    <div class="controls">
+        <!-- Dark Mode Toggle -->
+        <button id="darkModeToggle" class="control-btn" aria-label="Dark mode">
+            <i class="fas fa-moon"></i>
+        </button>
+        
+        <!-- Language Toggle -->
+        <button id="langToggle" class="control-btn" aria-label="Language">
+            <i class="fas fa-globe"></i>
+            <span id="langLabel">UZ</span>
+        </button>
+    </div>
 
     <!-- ===== HEADER ===== -->
     <header id="header">
@@ -58,8 +68,12 @@
                         <div class="logo-pulse"></div>
                     </div>
                     <div>
-                        <h1>Fakultetim</h1>
-                        <span>Ilm-fan markazi</span>
+                        <h1 data-lang="uz">SamDU Fakultet</h1>
+                        <h1 data-lang="ru" style="display:none;">Факультет СамГУ</h1>
+                        <h1 data-lang="en" style="display:none;">SamSU Faculty</h1>
+                        <span data-lang="uz">Ilm-fan markazi</span>
+                        <span data-lang="ru" style="display:none;">Центр науки</span>
+                        <span data-lang="en" style="display:none;">Science Center</span>
                     </div>
                 </div>
                 
@@ -71,12 +85,12 @@
 
                 <nav id="navbar">
                     <ul>
-                        <li><a href="#home" class="active"><i class="fas fa-home"></i> Bosh sahifa</a></li>
-                        <li><a href="#about"><i class="fas fa-info-circle"></i> Biz haqimizda</a></li>
-                        <li><a href="#faculties"><i class="fas fa-graduation-cap"></i> Yo'nalishlar</a></li>
-                        <li><a href="#gallery"><i class="fas fa-images"></i> Galereya</a></li>
-                        <li><a href="#news"><i class="fas fa-newspaper"></i> Yangiliklar</a></li>
-                        <li><a href="#contact"><i class="fas fa-envelope"></i> Aloqa</a></li>
+                        <li><a href="#home" class="active"><i class="fas fa-home"></i> <span data-lang="uz">Bosh sahifa</span><span data-lang="ru" style="display:none;">Главная</span><span data-lang="en" style="display:none;">Home</span></a></li>
+                        <li><a href="#about"><i class="fas fa-info-circle"></i> <span data-lang="uz">Biz haqimizda</span><span data-lang="ru" style="display:none;">О нас</span><span data-lang="en" style="display:none;">About</span></a></li>
+                        <li><a href="#faculties"><i class="fas fa-graduation-cap"></i> <span data-lang="uz">Yo'nalishlar</span><span data-lang="ru" style="display:none;">Направления</span><span data-lang="en" style="display:none;">Programs</span></a></li>
+                        <li><a href="#gallery"><i class="fas fa-images"></i> <span data-lang="uz">Galereya</span><span data-lang="ru" style="display:none;">Галерея</span><span data-lang="en" style="display:none;">Gallery</span></a></li>
+                        <li><a href="#news"><i class="fas fa-newspaper"></i> <span data-lang="uz">Yangiliklar</span><span data-lang="ru" style="display:none;">Новости</span><span data-lang="en" style="display:none;">News</span></a></li>
+                        <li><a href="#contact"><i class="fas fa-envelope"></i> <span data-lang="uz">Aloqa</span><span data-lang="ru" style="display:none;">Контакты</span><span data-lang="en" style="display:none;">Contact</span></a></li>
                     </ul>
                 </nav>
             </div>
@@ -85,52 +99,71 @@
 
     <!-- ===== HERO ===== -->
     <section id="home" class="hero">
-        <!-- Background Video -->
-        <video class="hero-video" autoplay muted loop playsinline>
-            <source src="https://cdn.pixabay.com/video/2023/06/20/168605-841690759_large.mp4" type="video/mp4">
-        </video>
         <div class="hero-overlay"></div>
-        
-        <!-- Animated Particles -->
         <div class="particles" id="particles"></div>
         
         <div class="container">
             <div class="hero-content">
                 <div class="hero-text">
                     <div class="hero-badge animated-badge">
-                        <i class="fas fa-star"></i> O'zbekistonning №1 IT fakulteti
+                        <i class="fas fa-star"></i> 
+                        <span data-lang="uz">Samarqand Davlat Universiteti</span>
+                        <span data-lang="ru" style="display:none;">Самаркандский Государственный Университет</span>
+                        <span data-lang="en" style="display:none;">Samarkand State University</span>
                     </div>
                     <h1 class="hero-title">
-                        <span class="text-gradient">Sun'iy intellekt</span>
-                        <br>va raqamli texnologiyalar
+                        <span class="text-gradient" data-lang="uz">Sun'iy intellekt</span>
+                        <span class="text-gradient" data-lang="ru" style="display:none;">Искусственный интеллект</span>
+                        <span class="text-gradient" data-lang="en" style="display:none;">Artificial Intelligence</span>
+                        <br>
+                        <span data-lang="uz">va raqamli texnologiyalar</span>
+                        <span data-lang="ru" style="display:none;">и цифровые технологии</span>
+                        <span data-lang="en" style="display:none;">and Digital Technologies</span>
                     </h1>
-                    <p class="hero-desc">Zamonaviy IT yo'nalishlari va kelajak kasblari markazi. 
-                    AI, Machine Learning, Dasturiy injiniring va boshqa sohalar bo'yicha ta'lim oling.</p>
+                    <p class="hero-desc" data-lang="uz">SamDUning eng ilg'or fakultetida zamonaviy IT yo'nalishlari va kelajak kasblari bo'yicha ta'lim oling.</p>
+                    <p class="hero-desc" data-lang="ru" style="display:none;">Получите образование по современным IT-направлениям и профессиям будущего на самом передовом факультете СамГУ.</p>
+                    <p class="hero-desc" data-lang="en" style="display:none;">Study modern IT fields and future professions at the most advanced faculty of SamSU.</p>
+                    
                     <div class="hero-buttons">
                         <a href="#faculties" class="btn btn-primary btn-glow">
-                            <i class="fas fa-graduation-cap"></i> Yo'nalishlar
+                            <i class="fas fa-graduation-cap"></i> 
+                            <span data-lang="uz">Yo'nalishlar</span>
+                            <span data-lang="ru" style="display:none;">Направления</span>
+                            <span data-lang="en" style="display:none;">Programs</span>
                             <span class="btn-ripple"></span>
                         </a>
                         <a href="#about" class="btn btn-secondary">
-                            <i class="fas fa-play-circle"></i> Ko'proq
+                            <i class="fas fa-play-circle"></i> 
+                            <span data-lang="uz">Ko'proq</span>
+                            <span data-lang="ru" style="display:none;">Подробнее</span>
+                            <span data-lang="en" style="display:none;">Learn More</span>
                         </a>
                     </div>
+                    
                     <div class="hero-stats">
                         <div class="hero-stat" data-aos="fade-up" data-aos-delay="300">
                             <span class="number" data-count="15">0</span>
-                            <span class="label">Yo'nalish</span>
+                            <span class="label" data-lang="uz">Yo'nalish</span>
+                            <span class="label" data-lang="ru" style="display:none;">Направлений</span>
+                            <span class="label" data-lang="en" style="display:none;">Programs</span>
                         </div>
                         <div class="hero-stat" data-aos="fade-up" data-aos-delay="400">
                             <span class="number" data-count="1200">0</span>
-                            <span class="label">Talaba</span>
+                            <span class="label" data-lang="uz">Talaba</span>
+                            <span class="label" data-lang="ru" style="display:none;">Студентов</span>
+                            <span class="label" data-lang="en" style="display:none;">Students</span>
                         </div>
                         <div class="hero-stat" data-aos="fade-up" data-aos-delay="500">
                             <span class="number" data-count="98">0</span>
-                            <span class="label">Bitiruvchi</span>
+                            <span class="label" data-lang="uz">Bitiruvchi</span>
+                            <span class="label" data-lang="ru" style="display:none;">Выпускников</span>
+                            <span class="label" data-lang="en" style="display:none;">Graduates</span>
                         </div>
                         <div class="hero-stat" data-aos="fade-up" data-aos-delay="600">
                             <span class="number" data-count="50">0</span>
-                            <span class="label">Xalqaro sovrin</span>
+                            <span class="label" data-lang="uz">Xalqaro sovrin</span>
+                            <span class="label" data-lang="ru" style="display:none;">Международных наград</span>
+                            <span class="label" data-lang="en" style="display:none;">International Awards</span>
                         </div>
                     </div>
                 </div>
@@ -160,7 +193,7 @@
                                     <i class="fas fa-cloud"></i>
                                 </div>
                                 <div class="orbit-center">
-                                    <i class="fas fa-graduation-cap"></i>
+                                    <i class="fas fa-university"></i>
                                 </div>
                             </div>
                         </div>
@@ -170,7 +203,9 @@
         </div>
         
         <div class="scroll-indicator">
-            <span>Scroll</span>
+            <span data-lang="uz">Scroll</span>
+            <span data-lang="ru" style="display:none;">Листайте</span>
+            <span data-lang="en" style="display:none;">Scroll</span>
             <div class="scroll-mouse">
                 <div class="scroll-wheel"></div>
             </div>
@@ -181,60 +216,81 @@
     <section id="about">
         <div class="container">
             <div class="section-header" data-aos="fade-up">
-                <span class="section-tag"><i class="fas fa-info-circle"></i> Biz haqimizda</span>
-                <h2 class="section-title">Fakultet haqida <span>qisqacha</span></h2>
-                <p class="section-subtitle">Sun'iy intellekt va raqamli texnologiyalar fakulteti haqida ma'lumot</p>
+                <span class="section-tag"><i class="fas fa-info-circle"></i> <span data-lang="uz">Biz haqimizda</span><span data-lang="ru" style="display:none;">О нас</span><span data-lang="en" style="display:none;">About</span></span>
+                <h2 class="section-title"><span data-lang="uz">SamDU fakulteti</span><span data-lang="ru" style="display:none;">Факультет СамГУ</span><span data-lang="en" style="display:none;">SamSU Faculty</span> <span>haqida</span></h2>
+                <p class="section-subtitle" data-lang="uz">Sun'iy intellekt va raqamli texnologiyalar fakulteti haqida ma'lumot</p>
+                <p class="section-subtitle" data-lang="ru" style="display:none;">Информация о факультете искусственного интеллекта и цифровых технологий</p>
+                <p class="section-subtitle" data-lang="en" style="display:none;">Information about the Faculty of Artificial Intelligence and Digital Technologies</p>
             </div>
             
             <div class="about-grid">
                 <div class="about-text" data-aos="fade-right">
                     <div class="about-number">2010</div>
-                    <h3>15 yillik <span>tajriba</span></h3>
-                    <p>
-                        <strong>Sun'iy intellekt va raqamli texnologiyalar fakulteti</strong> 
-                        2010-yilda tashkil etilgan bo'lib, bugungi kunda O'zbekistondagi 
-                        eng ilg'or IT-ta'lim markazlaridan biridir.
-                    </p>
-                    <p>
-                        Fakultetimizda zamonaviy laboratoriyalar, tajribali professor-o'qituvchilar 
-                        va xalqaro hamkorlikdagi ta'lim dasturlari mavjud. Bitiruvchilarimiz 
-                        dunyoning yetakchi kompaniyalarida faoliyat yuritmoqda.
-                    </p>
+                    <h3><span data-lang="uz">SamDUda</span><span data-lang="ru" style="display:none;">В СамГУ</span><span data-lang="en" style="display:none;">At SamSU</span> <span>15 yillik tajriba</span></h3>
+                    <p data-lang="uz"><strong>Sun'iy intellekt va raqamli texnologiyalar fakulteti</strong> Samarqand Davlat Universiteti tarkibida 2010-yilda tashkil etilgan bo'lib, bugungi kunda O'zbekistondagi eng ilg'or IT-ta'lim markazlaridan biridir.</p>
+                    <p data-lang="ru" style="display:none;"><strong>Факультет искусственного интеллекта и цифровых технологий</strong> был основан в 2010 году в составе Самаркандского Государственного Университета и сегодня является одним из самых передовых IT-образовательных центров Узбекистана.</p>
+                    <p data-lang="en" style="display:none;"><strong>The Faculty of Artificial Intelligence and Digital Technologies</strong> was established in 2010 as part of Samarkand State University and today is one of the most advanced IT education centers in Uzbekistan.</p>
+                    <p data-lang="uz">Fakultetimizda zamonaviy laboratoriyalar, tajribali professor-o'qituvchilar va xalqaro hamkorlikdagi ta'lim dasturlari mavjud.</p>
+                    <p data-lang="ru" style="display:none;">На нашем факультете есть современные лаборатории, опытные профессора и образовательные программы международного сотрудничества.</p>
+                    <p data-lang="en" style="display:none;">Our faculty has modern laboratories, experienced professors and international educational programs.</p>
+                    
                     <div class="about-features">
                         <div class="feature-item" data-aos="fade-up" data-aos-delay="100">
                             <i class="fas fa-certificate"></i>
-                            <span>Xalqaro sertifikat</span>
+                            <span data-lang="uz">Xalqaro sertifikat</span>
+                            <span data-lang="ru" style="display:none;">Международный сертификат</span>
+                            <span data-lang="en" style="display:none;">International Certificate</span>
                         </div>
                         <div class="feature-item" data-aos="fade-up" data-aos-delay="200">
                             <i class="fas fa-flask"></i>
-                            <span>Zamonaviy laboratoriya</span>
+                            <span data-lang="uz">Zamonaviy laboratoriya</span>
+                            <span data-lang="ru" style="display:none;">Современная лаборатория</span>
+                            <span data-lang="en" style="display:none;">Modern Laboratory</span>
                         </div>
                         <div class="feature-item" data-aos="fade-up" data-aos-delay="300">
                             <i class="fas fa-users"></i>
-                            <span>500+ ish beruvchi</span>
+                            <span data-lang="uz">500+ ish beruvchi</span>
+                            <span data-lang="ru" style="display:none;">500+ работодателей</span>
+                            <span data-lang="en" style="display:none;">500+ Employers</span>
                         </div>
                     </div>
                 </div>
                 <div class="about-visual" data-aos="fade-left">
                     <div class="about-card" data-aos="flip-up" data-aos-delay="100">
                         <div class="about-card-icon"><i class="fas fa-university"></i></div>
-                        <h4>15+ yillik tajriba</h4>
-                        <p>Fakultetimiz 2010-yildan buyon faoliyat yuritadi</p>
+                        <h4 data-lang="uz">SamDU tarkibida</h4>
+                        <h4 data-lang="ru" style="display:none;">В составе СамГУ</h4>
+                        <h4 data-lang="en" style="display:none;">Part of SamSU</h4>
+                        <p data-lang="uz">2010-yildan buyon faoliyat yuritadi</p>
+                        <p data-lang="ru" style="display:none;">Работает с 2010 года</p>
+                        <p data-lang="en" style="display:none;">Operating since 2010</p>
                     </div>
                     <div class="about-card" data-aos="flip-up" data-aos-delay="200">
-                        <div class="about-card-icon" style="background: rgba(79,195,247,0.15);"><i class="fas fa-globe" style="color: #4fc3f7;"></i></div>
-                        <h4>Xalqaro hamkorlik</h4>
-                        <p>20+ xorijiy universitet bilan aloqalar</p>
+                        <div class="about-card-icon"><i class="fas fa-globe"></i></div>
+                        <h4 data-lang="uz">Xalqaro hamkorlik</h4>
+                        <h4 data-lang="ru" style="display:none;">Международное сотрудничество</h4>
+                        <h4 data-lang="en" style="display:none;">International Cooperation</h4>
+                        <p data-lang="uz">20+ xorijiy universitet bilan</p>
+                        <p data-lang="ru" style="display:none;">С 20+ зарубежными университетами</p>
+                        <p data-lang="en" style="display:none;">With 20+ foreign universities</p>
                     </div>
                     <div class="about-card" data-aos="flip-up" data-aos-delay="300">
-                        <div class="about-card-icon" style="background: rgba(255,193,7,0.15);"><i class="fas fa-trophy" style="color: #ffc107;"></i></div>
-                        <h4>50+ g'oliblik</h4>
-                        <p>Xalqaro olimpiadalar va hackathonlar</p>
+                        <div class="about-card-icon"><i class="fas fa-trophy"></i></div>
+                        <h4 data-lang="uz">50+ g'oliblik</h4>
+                        <h4 data-lang="ru" style="display:none;">50+ побед</h4>
+                        <h4 data-lang="en" style="display:none;">50+ Victories</h4>
+                        <p data-lang="uz">Xalqaro olimpiadalar</p>
+                        <p data-lang="ru" style="display:none;">Международные олимпиады</p>
+                        <p data-lang="en" style="display:none;">International Olympiads</p>
                     </div>
                     <div class="about-card" data-aos="flip-up" data-aos-delay="400">
-                        <div class="about-card-icon" style="background: rgba(76,175,80,0.15);"><i class="fas fa-rocket" style="color: #4caf50;"></i></div>
-                        <h4>Startap inkubator</h4>
-                        <p>30+ muvaffaqiyatli startap</p>
+                        <div class="about-card-icon"><i class="fas fa-rocket"></i></div>
+                        <h4 data-lang="uz">Startap inkubator</h4>
+                        <h4 data-lang="ru" style="display:none;">Стартап-инкубатор</h4>
+                        <h4 data-lang="en" style="display:none;">Startup Incubator</h4>
+                        <p data-lang="uz">30+ muvaffaqiyatli startap</p>
+                        <p data-lang="ru" style="display:none;">30+ успешных стартапов</p>
+                        <p data-lang="en" style="display:none;">30+ Successful Startups</p>
                     </div>
                 </div>
             </div>
@@ -245,9 +301,11 @@
     <section id="faculties">
         <div class="container">
             <div class="section-header" data-aos="fade-up">
-                <span class="section-tag"><i class="fas fa-graduation-cap"></i> Yo'nalishlar</span>
-                <h2 class="section-title">Bizning <span>yo'nalishlar</span></h2>
-                <p class="section-subtitle">Fakultetimizda o'qitiladigan asosiy yo'nalishlar</p>
+                <span class="section-tag"><i class="fas fa-graduation-cap"></i> <span data-lang="uz">Yo'nalishlar</span><span data-lang="ru" style="display:none;">Направления</span><span data-lang="en" style="display:none;">Programs</span></span>
+                <h2 class="section-title"><span data-lang="uz">Bizning</span><span data-lang="ru" style="display:none;">Наши</span><span data-lang="en" style="display:none;">Our</span> <span>yo'nalishlar</span></h2>
+                <p class="section-subtitle" data-lang="uz">Fakultetimizda o'qitiladigan asosiy yo'nalishlar</p>
+                <p class="section-subtitle" data-lang="ru" style="display:none;">Основные направления обучения на факультете</p>
+                <p class="section-subtitle" data-lang="en" style="display:none;">Main programs offered at our faculty</p>
             </div>
 
             <div class="faculty-search" data-aos="fade-up">
@@ -259,86 +317,98 @@
             <div class="faculty-grid" id="facultyGrid">
                 <div class="faculty-card" data-name="suniy intellekt" data-aos="zoom-in" data-aos-delay="100">
                     <div class="faculty-icon"><i class="fas fa-brain"></i></div>
-                    <h3>Sun'iy intellekt</h3>
-                    <p>AI, Machine Learning, Deep Learning, Neyron tarmoqlar va tabiiy tilni qayta ishlash.</p>
+                    <h3 data-lang="uz">Sun'iy intellekt</h3>
+                    <h3 data-lang="ru" style="display:none;">Искусственный интеллект</h3>
+                    <h3 data-lang="en" style="display:none;">Artificial Intelligence</h3>
+                    <p data-lang="uz">AI, Machine Learning, Deep Learning, Neyron tarmoqlar va tabiiy tilni qayta ishlash.</p>
+                    <p data-lang="ru" style="display:none;">AI, Machine Learning, Deep Learning, Нейронные сети и обработка естественного языка.</p>
+                    <p data-lang="en" style="display:none;">AI, Machine Learning, Deep Learning, Neural Networks and NLP.</p>
                     <div class="faculty-meta">
                         <span><i class="far fa-clock"></i> 4 yil</span>
                         <span><i class="fas fa-book"></i> 60 kredit</span>
                     </div>
                     <span class="faculty-tag">Top 1</span>
-                    <div class="faculty-hover">
-                        <i class="fas fa-arrow-right"></i> Batafsil
-                    </div>
+                    <div class="faculty-hover"><i class="fas fa-arrow-right"></i> Batafsil</div>
                 </div>
 
                 <div class="faculty-card" data-name="dasturiy injiniring" data-aos="zoom-in" data-aos-delay="200">
                     <div class="faculty-icon"><i class="fas fa-code"></i></div>
-                    <h3>Dasturiy injiniring</h3>
-                    <p>Web va mobil dasturlar yaratish, tizim arxitekturasi, DevOps va Agile metodologiyalar.</p>
+                    <h3 data-lang="uz">Dasturiy injiniring</h3>
+                    <h3 data-lang="ru" style="display:none;">Программная инженерия</h3>
+                    <h3 data-lang="en" style="display:none;">Software Engineering</h3>
+                    <p data-lang="uz">Web va mobil dasturlar yaratish, tizim arxitekturasi, DevOps va Agile metodologiyalar.</p>
+                    <p data-lang="ru" style="display:none;">Создание веб и мобильных приложений, системная архитектура, DevOps и Agile.</p>
+                    <p data-lang="en" style="display:none;">Web and mobile app development, system architecture, DevOps and Agile.</p>
                     <div class="faculty-meta">
                         <span><i class="far fa-clock"></i> 4 yil</span>
                         <span><i class="fas fa-book"></i> 60 kredit</span>
                     </div>
                     <span class="faculty-tag">Ommabop</span>
-                    <div class="faculty-hover">
-                        <i class="fas fa-arrow-right"></i> Batafsil
-                    </div>
+                    <div class="faculty-hover"><i class="fas fa-arrow-right"></i> Batafsil</div>
                 </div>
 
                 <div class="faculty-card" data-name="axborot tizimlari" data-aos="zoom-in" data-aos-delay="300">
                     <div class="faculty-icon"><i class="fas fa-database"></i></div>
-                    <h3>Axborot tizimlari</h3>
-                    <p>Ma'lumotlar bazalari, biznes-intellekt, ERP tizimlar va ma'lumotlar xavfsizligi.</p>
+                    <h3 data-lang="uz">Axborot tizimlari</h3>
+                    <h3 data-lang="ru" style="display:none;">Информационные системы</h3>
+                    <h3 data-lang="en" style="display:none;">Information Systems</h3>
+                    <p data-lang="uz">Ma'lumotlar bazalari, biznes-intellekt, ERP tizimlar va ma'lumotlar xavfsizligi.</p>
+                    <p data-lang="ru" style="display:none;">Базы данных, бизнес-аналитика, ERP системы и безопасность данных.</p>
+                    <p data-lang="en" style="display:none;">Databases, business intelligence, ERP systems and data security.</p>
                     <div class="faculty-meta">
                         <span><i class="far fa-clock"></i> 4 yil</span>
                         <span><i class="fas fa-book"></i> 60 kredit</span>
                     </div>
                     <span class="faculty-tag">Biznes</span>
-                    <div class="faculty-hover">
-                        <i class="fas fa-arrow-right"></i> Batafsil
-                    </div>
+                    <div class="faculty-hover"><i class="fas fa-arrow-right"></i> Batafsil</div>
                 </div>
 
                 <div class="faculty-card" data-name="kiberxavfsizlik" data-aos="zoom-in" data-aos-delay="400">
                     <div class="faculty-icon"><i class="fas fa-shield-alt"></i></div>
-                    <h3>Kiberxavfsizlik</h3>
-                    <p>Tarmoq xavfsizligi, kriptografiya, penetratsion testlar va axborot himoyasi.</p>
+                    <h3 data-lang="uz">Kiberxavfsizlik</h3>
+                    <h3 data-lang="ru" style="display:none;">Кибербезопасность</h3>
+                    <h3 data-lang="en" style="display:none;">Cybersecurity</h3>
+                    <p data-lang="uz">Tarmoq xavfsizligi, kriptografiya, penetratsion testlar va axborot himoyasi.</p>
+                    <p data-lang="ru" style="display:none;">Сетевая безопасность, криптография, пентесты и защита информации.</p>
+                    <p data-lang="en" style="display:none;">Network security, cryptography, penetration testing and information protection.</p>
                     <div class="faculty-meta">
                         <span><i class="far fa-clock"></i> 4 yil</span>
                         <span><i class="fas fa-book"></i> 60 kredit</span>
                     </div>
                     <span class="faculty-tag">Xavfsiz</span>
-                    <div class="faculty-hover">
-                        <i class="fas fa-arrow-right"></i> Batafsil
-                    </div>
+                    <div class="faculty-hover"><i class="fas fa-arrow-right"></i> Batafsil</div>
                 </div>
 
                 <div class="faculty-card" data-name="ma'lumotlar fani" data-aos="zoom-in" data-aos-delay="500">
                     <div class="faculty-icon"><i class="fas fa-chart-bar"></i></div>
-                    <h3>Ma'lumotlar fani</h3>
-                    <p>Big Data, analitika, vizualizatsiya, statistik modellashtirish va Python.</p>
+                    <h3 data-lang="uz">Ma'lumotlar fani</h3>
+                    <h3 data-lang="ru" style="display:none;">Наука о данных</h3>
+                    <h3 data-lang="en" style="display:none;">Data Science</h3>
+                    <p data-lang="uz">Big Data, analitika, vizualizatsiya, statistik modellashtirish va Python.</p>
+                    <p data-lang="ru" style="display:none;">Big Data, аналитика, визуализация, статистическое моделирование и Python.</p>
+                    <p data-lang="en" style="display:none;">Big Data, analytics, visualization, statistical modeling and Python.</p>
                     <div class="faculty-meta">
                         <span><i class="far fa-clock"></i> 4 yil</span>
                         <span><i class="fas fa-book"></i> 60 kredit</span>
                     </div>
                     <span class="faculty-tag">Data</span>
-                    <div class="faculty-hover">
-                        <i class="fas fa-arrow-right"></i> Batafsil
-                    </div>
+                    <div class="faculty-hover"><i class="fas fa-arrow-right"></i> Batafsil</div>
                 </div>
 
                 <div class="faculty-card" data-name="bulut texnologiyalari" data-aos="zoom-in" data-aos-delay="600">
                     <div class="faculty-icon"><i class="fas fa-cloud"></i></div>
-                    <h3>Bulut texnologiyalari</h3>
-                    <p>AWS, Azure, Google Cloud, serverless arxitektura va DevOps amaliyotlari.</p>
+                    <h3 data-lang="uz">Bulut texnologiyalari</h3>
+                    <h3 data-lang="ru" style="display:none;">Облачные технологии</h3>
+                    <h3 data-lang="en" style="display:none;">Cloud Technologies</h3>
+                    <p data-lang="uz">AWS, Azure, Google Cloud, serverless arxitektura va DevOps amaliyotlari.</p>
+                    <p data-lang="ru" style="display:none;">AWS, Azure, Google Cloud, serverless архитектура и DevOps практики.</p>
+                    <p data-lang="en" style="display:none;">AWS, Azure, Google Cloud, serverless architecture and DevOps practices.</p>
                     <div class="faculty-meta">
                         <span><i class="far fa-clock"></i> 4 yil</span>
                         <span><i class="fas fa-book"></i> 60 kredit</span>
                     </div>
                     <span class="faculty-tag">Cloud</span>
-                    <div class="faculty-hover">
-                        <i class="fas fa-arrow-right"></i> Batafsil
-                    </div>
+                    <div class="faculty-hover"><i class="fas fa-arrow-right"></i> Batafsil</div>
                 </div>
             </div>
         </div>
@@ -348,46 +418,56 @@
     <section id="gallery">
         <div class="container">
             <div class="section-header" data-aos="fade-up">
-                <span class="section-tag"><i class="fas fa-images"></i> Galereya</span>
-                <h2 class="section-title">Fakultet <span>hayoti</span></h2>
-                <p class="section-subtitle">Fakultetimizdan fotosuratlar va videolar</p>
+                <span class="section-tag"><i class="fas fa-images"></i> <span data-lang="uz">Galereya</span><span data-lang="ru" style="display:none;">Галерея</span><span data-lang="en" style="display:none;">Gallery</span></span>
+                <h2 class="section-title"><span data-lang="uz">SamDU</span><span data-lang="ru" style="display:none;">СамГУ</span><span data-lang="en" style="display:none;">SamSU</span> <span>hayoti</span></h2>
+                <p class="section-subtitle" data-lang="uz">Samarqand Davlat Universiteti va fakultetimizdan fotosuratlar</p>
+                <p class="section-subtitle" data-lang="ru" style="display:none;">Фотографии Самаркандского Государственного Университета и нашего факультета</p>
+                <p class="section-subtitle" data-lang="en" style="display:none;">Photos of Samarkand State University and our faculty</p>
             </div>
 
             <div class="swiper gallery-swiper" data-aos="zoom-in">
                 <div class="swiper-wrapper">
                     <div class="swiper-slide gallery-item">
-                        <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=800&h=500&fit=crop" alt="Universitet">
+                        <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=800&h=500&fit=crop" alt="SamDU">
                         <div class="gallery-overlay">
                             <i class="fas fa-university"></i>
-                            <span>Universitet binosi</span>
+                            <span>SamDU asosiy binosi</span>
                         </div>
                     </div>
                     <div class="swiper-slide gallery-item">
                         <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&h=500&fit=crop" alt="Talabalar">
                         <div class="gallery-overlay">
                             <i class="fas fa-users"></i>
-                            <span>Talabalar hayoti</span>
+                            <span data-lang="uz">Talabalar hayoti</span>
+                            <span data-lang="ru" style="display:none;">Студенческая жизнь</span>
+                            <span data-lang="en" style="display:none;">Student Life</span>
                         </div>
                     </div>
                     <div class="swiper-slide gallery-item">
                         <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=500&fit=crop" alt="Laboratoriya">
                         <div class="gallery-overlay">
                             <i class="fas fa-flask"></i>
-                            <span>Zamonaviy laboratoriya</span>
+                            <span data-lang="uz">Zamonaviy laboratoriya</span>
+                            <span data-lang="ru" style="display:none;">Современная лаборатория</span>
+                            <span data-lang="en" style="display:none;">Modern Laboratory</span>
                         </div>
                     </div>
                     <div class="swiper-slide gallery-item">
                         <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&h=500&fit=crop" alt="Kutubxona">
                         <div class="gallery-overlay">
                             <i class="fas fa-book"></i>
-                            <span>Kutubxona</span>
+                            <span data-lang="uz">Kutubxona</span>
+                            <span data-lang="ru" style="display:none;">Библиотека</span>
+                            <span data-lang="en" style="display:none;">Library</span>
                         </div>
                     </div>
                     <div class="swiper-slide gallery-item">
                         <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&h=500&fit=crop" alt="Konferensiya">
                         <div class="gallery-overlay">
                             <i class="fas fa-microphone"></i>
-                            <span>Konferensiya zali</span>
+                            <span data-lang="uz">Konferensiya zali</span>
+                            <span data-lang="ru" style="display:none;">Конференц-зал</span>
+                            <span data-lang="en" style="display:none;">Conference Hall</span>
                         </div>
                     </div>
                 </div>
@@ -403,11 +483,17 @@
                     </video>
                 </div>
                 <div class="video-info">
-                    <span class="video-badge"><i class="fas fa-play"></i> Video</span>
-                    <h3>Fakultetimiz haqida video</h3>
-                    <p>Fakultetimizning zamonaviy binolari, laboratoriyalari va talabalar hayoti haqida qisqa video.</p>
+                    <span class="video-badge"><i class="fas fa-play"></i> <span data-lang="uz">Video</span><span data-lang="ru" style="display:none;">Видео</span><span data-lang="en" style="display:none;">Video</span></span>
+                    <h3 data-lang="uz">SamDU va fakultetimiz haqida video</h3>
+                    <h3 data-lang="ru" style="display:none;">Видео о СамГУ и нашем факультете</h3>
+                    <h3 data-lang="en" style="display:none;">Video about SamSU and our faculty</h3>
+                    <p data-lang="uz">SamDUning zamonaviy binolari, laboratoriyalari va talabalar hayoti haqida qisqa video.</p>
+                    <p data-lang="ru" style="display:none;">Краткое видео о современных зданиях, лабораториях и студенческой жизни СамГУ.</p>
+                    <p data-lang="en" style="display:none;">A short video about SamSU's modern buildings, laboratories and student life.</p>
                     <a href="#" class="btn btn-primary" style="display: inline-flex;">
-                        <i class="fas fa-play"></i> Ko'proq videolar
+                        <i class="fas fa-play"></i> <span data-lang="uz">Ko'proq videolar</span>
+                        <span data-lang="ru" style="display:none;">Больше видео</span>
+                        <span data-lang="en" style="display:none;">More Videos</span>
                     </a>
                 </div>
             </div>
@@ -418,21 +504,27 @@
     <section id="news">
         <div class="container">
             <div class="section-header" data-aos="fade-up">
-                <span class="section-tag"><i class="fas fa-newspaper"></i> Yangiliklar</span>
-                <h2 class="section-title">So'nggi <span>yangiliklar</span></h2>
-                <p class="section-subtitle">Fakultet hayotidan eng so'nggi yangiliklar</p>
+                <span class="section-tag"><i class="fas fa-newspaper"></i> <span data-lang="uz">Yangiliklar</span><span data-lang="ru" style="display:none;">Новости</span><span data-lang="en" style="display:none;">News</span></span>
+                <h2 class="section-title"><span data-lang="uz">So'nggi</span><span data-lang="ru" style="display:none;">Последние</span><span data-lang="en" style="display:none;">Latest</span> <span>yangiliklar</span></h2>
+                <p class="section-subtitle" data-lang="uz">Fakultet hayotidan eng so'nggi yangiliklar</p>
+                <p class="section-subtitle" data-lang="ru" style="display:none;">Последние новости из жизни факультета</p>
+                <p class="section-subtitle" data-lang="en" style="display:none;">Latest news from faculty life</p>
             </div>
 
             <div class="news-grid">
                 <div class="news-card" data-aos="fade-up" data-aos-delay="100">
                     <div class="news-image">
                         <img src="https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=400&h=250&fit=crop" alt="AI laboratoriya">
-                        <span class="news-badge"><i class="fas fa-bolt"></i> Yangi</span>
-                        <div class="news-date-badge">15 Avgust</div>
+                        <span class="news-badge"><i class="fas fa-bolt"></i> <span data-lang="uz">Yangi</span><span data-lang="ru" style="display:none;">Новое</span><span data-lang="en" style="display:none;">New</span></span>
+                        <div class="news-date-badge">15 Avgust 2026</div>
                     </div>
                     <div class="news-content">
-                        <h4>AI laboratoriyada yangi kurs ochildi</h4>
-                        <p>Sun'iy intellekt laboratoriyasida "Deep Learning va Neyron tarmoqlar" yangi kursi ishga tushirildi.</p>
+                        <h4 data-lang="uz">AI laboratoriyada yangi kurs ochildi</h4>
+                        <h4 data-lang="ru" style="display:none;">Новый курс в AI лаборатории</h4>
+                        <h4 data-lang="en" style="display:none;">New course opened in AI lab</h4>
+                        <p data-lang="uz">Sun'iy intellekt laboratoriyasida "Deep Learning va Neyron tarmoqlar" yangi kursi ishga tushirildi.</p>
+                        <p data-lang="ru" style="display:none;">Новый курс "Deep Learning и Нейронные сети" запущен в лаборатории искусственного интеллекта.</p>
+                        <p data-lang="en" style="display:none;">A new course "Deep Learning and Neural Networks" has been launched in the AI laboratory.</p>
                         <a href="#" class="news-readmore">Batafsil <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
@@ -440,12 +532,16 @@
                 <div class="news-card" data-aos="fade-up" data-aos-delay="200">
                     <div class="news-image">
                         <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400&h=250&fit=crop" alt="Hackathon">
-                        <span class="news-badge" style="background: #ff9800;"><i class="fas fa-trophy"></i> Musobaqa</span>
-                        <div class="news-date-badge">10 Avgust</div>
+                        <span class="news-badge" style="background: #ff9800;"><i class="fas fa-trophy"></i> <span data-lang="uz">Musobaqa</span><span data-lang="ru" style="display:none;">Соревнование</span><span data-lang="en" style="display:none;">Competition</span></span>
+                        <div class="news-date-badge">10 Avgust 2026</div>
                     </div>
                     <div class="news-content">
-                        <h4>Hackathon g'oliblari taqdirlandi</h4>
-                        <p>Dasturlash bo'yicha o'tkazilgan hackathon tanlovida 20 ta jamoa ishtirok etdi.</p>
+                        <h4 data-lang="uz">Hackathon g'oliblari taqdirlandi</h4>
+                        <h4 data-lang="ru" style="display:none;">Победители хакатона награждены</h4>
+                        <h4 data-lang="en" style="display:none;">Hackathon winners awarded</h4>
+                        <p data-lang="uz">SamDUda dasturlash bo'yicha o'tkazilgan hackathon tanlovida 20 ta jamoa ishtirok etdi.</p>
+                        <p data-lang="ru" style="display:none;">В хакатоне по программированию в СамГУ приняли участие 20 команд.</p>
+                        <p data-lang="en" style="display:none;">20 teams participated in the programming hackathon at SamSU.</p>
                         <a href="#" class="news-readmore">Batafsil <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
@@ -453,12 +549,16 @@
                 <div class="news-card" data-aos="fade-up" data-aos-delay="300">
                     <div class="news-image">
                         <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&h=250&fit=crop" alt="Konferensiya">
-                        <span class="news-badge" style="background: #2196f3;"><i class="fas fa-globe"></i> Xalqaro</span>
-                        <div class="news-date-badge">5 Avgust</div>
+                        <span class="news-badge" style="background: #2196f3;"><i class="fas fa-globe"></i> <span data-lang="uz">Xalqaro</span><span data-lang="ru" style="display:none;">Международный</span><span data-lang="en" style="display:none;">International</span></span>
+                        <div class="news-date-badge">5 Avgust 2026</div>
                     </div>
                     <div class="news-content">
-                        <h4>Xalqaro konferensiya bo'lib o'tdi</h4>
-                        <p>"Raqamli transformatsiya" mavzusidagi xalqaro konferensiya fakultetimizda o'tkazildi.</p>
+                        <h4 data-lang="uz">Xalqaro konferensiya bo'lib o'tdi</h4>
+                        <h4 data-lang="ru" style="display:none;">Международная конференция прошла</h4>
+                        <h4 data-lang="en" style="display:none;">International conference held</h4>
+                        <p data-lang="uz">"Raqamli transformatsiya" mavzusidagi xalqaro konferensiya SamDUda o'tkazildi.</p>
+                        <p data-lang="ru" style="display:none;">Международная конференция на тему "Цифровая трансформация" прошла в СамГУ.</p>
+                        <p data-lang="en" style="display:none;">An international conference on "Digital Transformation" was held at SamSU.</p>
                         <a href="#" class="news-readmore">Batafsil <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
@@ -470,16 +570,18 @@
     <section id="testimonials">
         <div class="container">
             <div class="section-header" data-aos="fade-up">
-                <span class="section-tag"><i class="fas fa-quote-right"></i> Fikrlar</span>
-                <h2 class="section-title">Talabalar <span>fikrlari</span></h2>
-                <p class="section-subtitle">Bitiruvchilarimiz va talabalarimiz biz haqimizda</p>
+                <span class="section-tag"><i class="fas fa-quote-right"></i> <span data-lang="uz">Fikrlar</span><span data-lang="ru" style="display:none;">Отзывы</span><span data-lang="en" style="display:none;">Testimonials</span></span>
+                <h2 class="section-title"><span data-lang="uz">Talabalar</span><span data-lang="ru" style="display:none;">Студенты</span><span data-lang="en" style="display:none;">Students</span> <span>fikrlari</span></h2>
+                <p class="section-subtitle" data-lang="uz">Bitiruvchilarimiz va talabalarimiz biz haqimizda</p>
+                <p class="section-subtitle" data-lang="ru" style="display:none;">Выпускники и студенты о нас</p>
+                <p class="section-subtitle" data-lang="en" style="display:none;">Our graduates and students about us</p>
             </div>
 
             <div class="testimonial-grid">
                 <div class="testimonial-card" data-aos="flip-left" data-aos-delay="100">
                     <div class="testimonial-header">
                         <div class="testimonial-avatar">
-                            <img src="https://ui-avatars.com/api/?name=Sardor+Alimov&background=1a73e8&color=fff&size=50" alt="Sardor Alimov">
+                            <img src="https://ui-avatars.com/api/?name=Sardor+Alimov&background=00d4ff&color=fff&size=50" alt="Sardor Alimov">
                         </div>
                         <div>
                             <h4>Sardor Alimov</h4>
@@ -487,22 +589,18 @@
                         </div>
                     </div>
                     <div class="testimonial-stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                     </div>
-                    <blockquote>"Fakultetda olgan bilimlarim tufayli hozirda Google kompaniyasida ishlayman. O'qituvchilar va laboratoriya sharoitlari ajoyib!"</blockquote>
-                    <div class="testimonial-icon">
-                        <i class="fas fa-quote-right"></i>
-                    </div>
+                    <blockquote data-lang="uz">"SamDUda olgan bilimlarim tufayli hozirda Google kompaniyasida ishlayman. O'qituvchilar va laboratoriya sharoitlari ajoyib!"</blockquote>
+                    <blockquote data-lang="ru" style="display:none;">"Благодаря знаниям, полученным в СамГУ, сейчас работаю в Google. Преподаватели и лабораторные условия отличные!"</blockquote>
+                    <blockquote data-lang="en" style="display:none;">"Thanks to the knowledge gained at SamSU, I now work at Google. The teachers and lab facilities are amazing!"</blockquote>
+                    <div class="testimonial-icon"><i class="fas fa-quote-right"></i></div>
                 </div>
 
                 <div class="testimonial-card" data-aos="flip-left" data-aos-delay="200">
                     <div class="testimonial-header">
                         <div class="testimonial-avatar">
-                            <img src="https://ui-avatars.com/api/?name=Madina+Rustamova&background=4fc3f7&color=fff&size=50" alt="Madina Rustamova">
+                            <img src="https://ui-avatars.com/api/?name=Madina+Rustamova&background=ff6b6b&color=fff&size=50" alt="Madina Rustamova">
                         </div>
                         <div>
                             <h4>Madina Rustamova</h4>
@@ -510,22 +608,18 @@
                         </div>
                     </div>
                     <div class="testimonial-stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star-half-alt"></i>
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
                     </div>
-                    <blockquote>"Sun'iy intellekt yo'nalishi bo'yicha eng yaxshi fakultet. Amaliy mashg'ulotlar va loyihalar juda foydali."</blockquote>
-                    <div class="testimonial-icon">
-                        <i class="fas fa-quote-right"></i>
-                    </div>
+                    <blockquote data-lang="uz">"Sun'iy intellekt yo'nalishi bo'yicha eng yaxshi fakultet. Amaliy mashg'ulotlar va loyihalar juda foydali."</blockquote>
+                    <blockquote data-lang="ru" style="display:none;">"Лучший факультет по направлению искусственного интеллекта. Практические занятия и проекты очень полезны."</blockquote>
+                    <blockquote data-lang="en" style="display:none;">"The best faculty for Artificial Intelligence. Practical classes and projects are very useful."</blockquote>
+                    <div class="testimonial-icon"><i class="fas fa-quote-right"></i></div>
                 </div>
 
                 <div class="testimonial-card" data-aos="flip-left" data-aos-delay="300">
                     <div class="testimonial-header">
                         <div class="testimonial-avatar">
-                            <img src="https://ui-avatars.com/api/?name=Javohir+Xayrullayev&background=ffc107&color=fff&size=50" alt="Javohir Xayrullayev">
+                            <img src="https://ui-avatars.com/api/?name=Javohir+Xayrullayev&background=ffd93d&color=333&size=50" alt="Javohir Xayrullayev">
                         </div>
                         <div>
                             <h4>Javohir Xayrullayev</h4>
@@ -533,35 +627,13 @@
                         </div>
                     </div>
                     <div class="testimonial-stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                     </div>
-                    <blockquote>"Kiberxavfsizlik yo'nalishida o'qiganimdan xursandman. Hozirda o'z startapimni yuritaman."</blockquote>
-                    <div class="testimonial-icon">
-                        <i class="fas fa-quote-right"></i>
-                    </div>
+                    <blockquote data-lang="uz">"Kiberxavfsizlik yo'nalishida SamDUda o'qiganimdan xursandman. Hozirda o'z startapimni yuritaman."</blockquote>
+                    <blockquote data-lang="ru" style="display:none;">"Я рад, что учился по специальности кибербезопасность в СамГУ. Сейчас я управляю своим стартапом."</blockquote>
+                    <blockquote data-lang="en" style="display:none;">"I'm glad I studied cybersecurity at SamSU. Now I'm running my own startup."</blockquote>
+                    <div class="testimonial-icon"><i class="fas fa-quote-right"></i></div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== PARTNERS ===== -->
-    <section id="partners">
-        <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="section-tag"><i class="fas fa-handshake"></i> Hamkorlar</span>
-                <h2 class="section-title">Bizning <span>hamkorlar</span></h2>
-            </div>
-            <div class="partner-logos" data-aos="zoom-in">
-                <div class="partner-item"><i class="fab fa-google"></i> Google</div>
-                <div class="partner-item"><i class="fab fa-microsoft"></i> Microsoft</div>
-                <div class="partner-item"><i class="fab fa-amazon"></i> Amazon</div>
-                <div class="partner-item"><i class="fab fa-ibm"></i> IBM</div>
-                <div class="partner-item"><i class="fas fa-building"></i> EPAM</div>
-                <div class="partner-item"><i class="fas fa-wifi"></i> Uztelecom</div>
             </div>
         </div>
     </section>
@@ -570,15 +642,17 @@
     <section id="location">
         <div class="container">
             <div class="section-header" data-aos="fade-up">
-                <span class="section-tag"><i class="fas fa-map-marker-alt"></i> Manzil</span>
-                <h2 class="section-title">Bizni <span>toping</span></h2>
-                <p class="section-subtitle">Fakultetimizga tashrif buyuring</p>
+                <span class="section-tag"><i class="fas fa-map-marker-alt"></i> <span data-lang="uz">Manzil</span><span data-lang="ru" style="display:none;">Адрес</span><span data-lang="en" style="display:none;">Location</span></span>
+                <h2 class="section-title"><span data-lang="uz">Bizni</span><span data-lang="ru" style="display:none;">Нас</span><span data-lang="en" style="display:none;">Find</span> <span>toping</span></h2>
+                <p class="section-subtitle" data-lang="uz">SamDU fakultetiga tashrif buyuring</p>
+                <p class="section-subtitle" data-lang="ru" style="display:none;">Посетите факультет СамГУ</p>
+                <p class="section-subtitle" data-lang="en" style="display:none;">Visit SamSU faculty</p>
             </div>
 
             <div class="location-wrapper" data-aos="zoom-in">
                 <div class="location-map">
                     <iframe 
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d95978.0514234383!2d69.20131487150344!3d41.29319589451167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8b0a8a9f8b6f%3A0x7e5a8b2f8a9f6b8f!2sTashkent!5e0!3m2!1sen!2s!4v1700000000000" 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3063.579465848807!2d66.959642!3d39.654002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f4d191e8a1b9f6d%3A0x9e5a8b2f8a9f6b8f!2sSamarkand%20State%20University!5e0!3m2!1sen!2s!4v1700000000000" 
                         width="100%" 
                         height="400" 
                         style="border:0; border-radius: 20px;" 
@@ -591,21 +665,21 @@
                         <i class="fas fa-map-marker-alt"></i>
                         <div>
                             <strong>Manzil</strong>
-                            <p>Toshkent sh., Universitet ko'chasi 15</p>
+                            <p>Samarqand sh., Universitet xiyoboni 15</p>
                         </div>
                     </div>
                     <div class="location-card" data-aos="fade-left" data-aos-delay="200">
                         <i class="fas fa-phone-alt"></i>
                         <div>
                             <strong>Telefon</strong>
-                            <p>+998 71 123-45-67</p>
+                            <p>+998 66 233-45-67</p>
                         </div>
                     </div>
                     <div class="location-card" data-aos="fade-left" data-aos-delay="300">
                         <i class="fas fa-envelope"></i>
                         <div>
                             <strong>Email</strong>
-                            <p>info@fakultetim.uz</p>
+                            <p>info@samdu.uz</p>
                         </div>
                     </div>
                     <div class="location-card" data-aos="fade-left" data-aos-delay="400">
@@ -624,9 +698,11 @@
     <section id="contact">
         <div class="container">
             <div class="section-header" data-aos="fade-up">
-                <span class="section-tag"><i class="fas fa-envelope"></i> Aloqa</span>
-                <h2 class="section-title">Biz bilan <span>bog'laning</span></h2>
-                <p class="section-subtitle">Savollaringiz bo'lsa, bizga yozing</p>
+                <span class="section-tag"><i class="fas fa-envelope"></i> <span data-lang="uz">Aloqa</span><span data-lang="ru" style="display:none;">Контакты</span><span data-lang="en" style="display:none;">Contact</span></span>
+                <h2 class="section-title"><span data-lang="uz">Biz bilan</span><span data-lang="ru" style="display:none;">Свяжитесь</span><span data-lang="en" style="display:none;">Get in</span> <span>bog'laning</span></h2>
+                <p class="section-subtitle" data-lang="uz">Savollaringiz bo'lsa, bizga yozing</p>
+                <p class="section-subtitle" data-lang="ru" style="display:none;">Если у вас есть вопросы, напишите нам</p>
+                <p class="section-subtitle" data-lang="en" style="display:none;">If you have questions, write to us</p>
             </div>
 
             <div class="contact-wrapper">
@@ -635,28 +711,28 @@
                         <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
                         <div>
                             <h4>Manzil</h4>
-                            <p>Toshkent sh., Universitet ko'chasi 15</p>
+                            <p>Samarqand sh., Universitet xiyoboni 15</p>
                         </div>
                     </div>
                     <div class="contact-card" data-aos="fade-up" data-aos-delay="200">
-                        <div class="contact-icon" style="background: rgba(79,195,247,0.15);"><i class="fas fa-phone-alt" style="color: #4fc3f7;"></i></div>
+                        <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
                         <div>
                             <h4>Telefon</h4>
-                            <p>+998 71 123-45-67</p>
+                            <p>+998 66 233-45-67</p>
                         </div>
                     </div>
                     <div class="contact-card" data-aos="fade-up" data-aos-delay="300">
-                        <div class="contact-icon" style="background: rgba(255,193,7,0.15);"><i class="fas fa-envelope" style="color: #ffc107;"></i></div>
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
                         <div>
                             <h4>Email</h4>
-                            <p>info@fakultetim.uz</p>
+                            <p>info@samdu.uz</p>
                         </div>
                     </div>
                     <div class="contact-card" data-aos="fade-up" data-aos-delay="400">
-                        <div class="contact-icon" style="background: rgba(76,175,80,0.15);"><i class="fab fa-telegram" style="color: #4caf50;"></i></div>
+                        <div class="contact-icon"><i class="fab fa-telegram"></i></div>
                         <div>
                             <h4>Telegram</h4>
-                            <p>@fakultetim_bot</p>
+                            <p>@samdu_fakultet_bot</p>
                         </div>
                     </div>
                 </div>
@@ -664,7 +740,7 @@
                 <form id="contactForm" class="contact-form" data-aos="fade-left">
                     <div class="form-row">
                         <div class="form-group" data-aos="fade-up" data-aos-delay="100">
-                            <label><i class="fas fa-user"></i> Ismingiz</label>
+                            <label><i class="fas fa-user"></i> <span data-lang="uz">Ismingiz</span><span data-lang="ru" style="display:none;">Ваше имя</span><span data-lang="en" style="display:none;">Your name</span></label>
                             <input type="text" id="name" placeholder="Ismingizni kiriting" required>
                         </div>
                         <div class="form-group" data-aos="fade-up" data-aos-delay="150">
@@ -674,27 +750,37 @@
                     </div>
                     
                     <div class="form-group" data-aos="fade-up" data-aos-delay="200">
-                        <label><i class="fas fa-phone"></i> Telefon</label>
+                        <label><i class="fas fa-phone"></i> <span data-lang="uz">Telefon</span><span data-lang="ru" style="display:none;">Телефон</span><span data-lang="en" style="display:none;">Phone</span></label>
                         <input type="tel" id="phone" placeholder="+998 90 123-45-67">
                     </div>
                     
                     <div class="form-group" data-aos="fade-up" data-aos-delay="250">
-                        <label><i class="fas fa-tag"></i> Mavzu</label>
+                        <label><i class="fas fa-tag"></i> <span data-lang="uz">Mavzu</span><span data-lang="ru" style="display:none;">Тема</span><span data-lang="en" style="display:none;">Subject</span></label>
                         <select id="subject">
-                            <option value="general">Umumiy savol</option>
-                            <option value="admission">Qabul</option>
-                            <option value="study">O'qish</option>
-                            <option value="partnership">Hamkorlik</option>
+                            <option value="general" data-lang="uz">Umumiy savol</option>
+                            <option value="general" data-lang="ru" style="display:none;">Общий вопрос</option>
+                            <option value="general" data-lang="en" style="display:none;">General question</option>
+                            <option value="admission" data-lang="uz">Qabul</option>
+                            <option value="admission" data-lang="ru" style="display:none;">Поступление</option>
+                            <option value="admission" data-lang="en" style="display:none;">Admission</option>
+                            <option value="study" data-lang="uz">O'qish</option>
+                            <option value="study" data-lang="ru" style="display:none;">Обучение</option>
+                            <option value="study" data-lang="en" style="display:none;">Study</option>
+                            <option value="partnership" data-lang="uz">Hamkorlik</option>
+                            <option value="partnership" data-lang="ru" style="display:none;">Сотрудничество</option>
+                            <option value="partnership" data-lang="en" style="display:none;">Partnership</option>
                         </select>
                     </div>
                     
                     <div class="form-group" data-aos="fade-up" data-aos-delay="300">
-                        <label><i class="fas fa-comment"></i> Xabaringiz</label>
+                        <label><i class="fas fa-comment"></i> <span data-lang="uz">Xabaringiz</span><span data-lang="ru" style="display:none;">Ваше сообщение</span><span data-lang="en" style="display:none;">Your message</span></label>
                         <textarea id="message" placeholder="Xabaringizni yozing..." required></textarea>
                     </div>
                     
                     <button type="submit" class="btn-submit" data-aos="fade-up" data-aos-delay="350">
-                        <i class="fas fa-paper-plane"></i> Xabar yuborish
+                        <i class="fas fa-paper-plane"></i> <span data-lang="uz">Xabar yuborish</span>
+                        <span data-lang="ru" style="display:none;">Отправить</span>
+                        <span data-lang="en" style="display:none;">Send message</span>
                         <span class="btn-ripple"></span>
                     </button>
                 </form>
@@ -710,11 +796,17 @@
                     <div class="logo">
                         <i class="fas fa-graduation-cap"></i>
                         <div>
-                            <h1>Fakultetim</h1>
-                            <span>Ilm-fan markazi</span>
+                            <h1 data-lang="uz">SamDU Fakultet</h1>
+                            <h1 data-lang="ru" style="display:none;">Факультет СамГУ</h1>
+                            <h1 data-lang="en" style="display:none;">SamSU Faculty</h1>
+                            <span data-lang="uz">Ilm-fan markazi</span>
+                            <span data-lang="ru" style="display:none;">Центр науки</span>
+                            <span data-lang="en" style="display:none;">Science Center</span>
                         </div>
                     </div>
-                    <p>Sun'iy intellekt va raqamli texnologiyalar fakulteti — kelajak kasblari markazi.</p>
+                    <p data-lang="uz">Sun'iy intellekt va raqamli texnologiyalar fakulteti — Samarqand Davlat Universiteti</p>
+                    <p data-lang="ru" style="display:none;">Факультет искусственного интеллекта и цифровых технологий — Самаркандский Государственный Университет</p>
+                    <p data-lang="en" style="display:none;">Faculty of Artificial Intelligence and Digital Technologies — Samarkand State University</p>
                     <div class="footer-social">
                         <a href="#"><i class="fab fa-facebook-f"></i></a>
                         <a href="#"><i class="fab fa-instagram"></i></a>
@@ -725,42 +817,51 @@
                 </div>
                 
                 <div class="footer-links">
-                    <h4>Fakultet</h4>
+                    <h4 data-lang="uz">Fakultet</h4>
+                    <h4 data-lang="ru" style="display:none;">Факультет</h4>
+                    <h4 data-lang="en" style="display:none;">Faculty</h4>
                     <ul>
-                        <li><a href="#about"><i class="fas fa-chevron-right"></i> Biz haqimizda</a></li>
-                        <li><a href="#faculties"><i class="fas fa-chevron-right"></i> Yo'nalishlar</a></li>
-                        <li><a href="#news"><i class="fas fa-chevron-right"></i> Yangiliklar</a></li>
-                        <li><a href="#gallery"><i class="fas fa-chevron-right"></i> Galereya</a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-right"></i> <span data-lang="uz">Biz haqimizda</span><span data-lang="ru" style="display:none;">О нас</span><span data-lang="en" style="display:none;">About</span></a></li>
+                        <li><a href="#faculties"><i class="fas fa-chevron-right"></i> <span data-lang="uz">Yo'nalishlar</span><span data-lang="ru" style="display:none;">Направления</span><span data-lang="en" style="display:none;">Programs</span></a></li>
+                        <li><a href="#news"><i class="fas fa-chevron-right"></i> <span data-lang="uz">Yangiliklar</span><span data-lang="ru" style="display:none;">Новости</span><span data-lang="en" style="display:none;">News</span></a></li>
+                        <li><a href="#gallery"><i class="fas fa-chevron-right"></i> <span data-lang="uz">Galereya</span><span data-lang="ru" style="display:none;">Галерея</span><span data-lang="en" style="display:none;">Gallery</span></a></li>
                     </ul>
                 </div>
                 
                 <div class="footer-links">
-                    <h4>Talabalar</h4>
+                    <h4 data-lang="uz">Talabalar</h4>
+                    <h4 data-lang="ru" style="display:none;">Студентам</h4>
+                    <h4 data-lang="en" style="display:none;">Students</h4>
                     <ul>
-                        <li><a href="#"><i class="fas fa-chevron-right"></i> Qabul</a></li>
-                        <li><a href="#"><i class="fas fa-chevron-right"></i> Jadval</a></li>
-                        <li><a href="#"><i class="fas fa-chevron-right"></i> Biblioteka</a></li>
-                        <li><a href="#"><i class="fas fa-chevron-right"></i> Portfolio</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-lang="uz">Qabul</span><span data-lang="ru" style="display:none;">Поступление</span><span data-lang="en" style="display:none;">Admission</span></a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-lang="uz">Jadval</span><span data-lang="ru" style="display:none;">Расписание</span><span data-lang="en" style="display:none;">Schedule</span></a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-lang="uz">Biblioteka</span><span data-lang="ru" style="display:none;">Библиотека</span><span data-lang="en" style="display:none;">Library</span></a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-lang="uz">Portfolio</span><span data-lang="ru" style="display:none;">Портфолио</span><span data-lang="en" style="display:none;">Portfolio</span></a></li>
                     </ul>
                 </div>
                 
                 <div class="footer-links">
-                    <h4>Yordam</h4>
+                    <h4 data-lang="uz">Yordam</h4>
+                    <h4 data-lang="ru" style="display:none;">Помощь</h4>
+                    <h4 data-lang="en" style="display:none;">Help</h4>
                     <ul>
                         <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
-                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Aloqa</a></li>
-                        <li><a href="#"><i class="fas fa-chevron-right"></i> Xavfsizlik</a></li>
-                        <li><a href="#"><i class="fas fa-chevron-right"></i> Shartlar</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> <span data-lang="uz">Aloqa</span><span data-lang="ru" style="display:none;">Контакты</span><span data-lang="en" style="display:none;">Contact</span></a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-lang="uz">Xavfsizlik</span><span data-lang="ru" style="display:none;">Безопасность</span><span data-lang="en" style="display:none;">Security</span></a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-lang="uz">Shartlar</span><span data-lang="ru" style="display:none;">Условия</span><span data-lang="en" style="display:none;">Terms</span></a></li>
                     </ul>
                 </div>
             </div>
             
             <div class="footer-bottom">
-                <p>&copy; 2026 <span>Fakultetim</span> | Barcha huquqlar himoyalangan</p>
+                <p>&copy; 2026 <span>SamDU Fakultet</span> | <span data-lang="uz">Barcha huquqlar himoyalangan</span><span data-lang="ru" style="display:none;">Все права защищены</span><span data-lang="en" style="display:none;">All rights reserved</span></p>
                 <div class="footer-bottom-links">
-                    <a href="#">Maxfiylik</a>
-                    <a href="#">Shartlar</a>
-                    <a href="#">Cookie</a>
+                    <a href="#" data-lang="uz">Maxfiylik</a>
+                    <a href="#" data-lang="ru" style="display:none;">Конфиденциальность</a>
+                    <a href="#" data-lang="en" style="display:none;">Privacy</a>
+                    <a href="#" data-lang="uz">Shartlar</a>
+                    <a href="#" data-lang="ru" style="display:none;">Условия</a>
+                    <a href="#" data-lang="en" style="display:none;">Terms</a>
                 </div>
             </div>
         </div>
@@ -781,7 +882,9 @@
             <p id="modalDesc">Bu yerda batafsil ma'lumot bo'ladi.</p>
             <div class="modal-actions">
                 <button class="btn btn-primary" onclick="closeModal()">
-                    <i class="fas fa-check"></i> Tushunarli
+                    <i class="fas fa-check"></i> <span data-lang="uz">Tushunarli</span>
+                    <span data-lang="ru" style="display:none;">Понятно</span>
+                    <span data-lang="en" style="display:none;">Got it</span>
                 </button>
             </div>
         </div>
