@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sun'iy intellekt va raqamli texnologiyalar fakulteti</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Swiper JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+    <!-- ===== PRELOADER ANIMATION ===== -->
+    <div id="preloader">
+        <div class="preloader-container">
+            <div class="preloader-logo">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <div class="preloader-ring">
+                <div class="ring"></div>
+                <div class="ring" style="animation-delay: 0.4s;"></div>
+                <div class="ring" style="animation-delay: 0.8s;"></div>
+            </div>
+            <div class="preloader-text">
+                <span>F</span><span>a</span><span>k</span><span>u</span><span>l</span><span>t</span><span>e</span><span>t</span>
+                <span>i</span><span>m</span>
+            </div>
+            <div class="preloader-bar">
+                <div class="preloader-progress" id="preloaderProgress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== PROGRESS BAR ===== -->
+    <div id="progress-bar"></div>
+
+    <!-- ===== DARK MODE TOGGLE ===== -->
+    <button id="darkModeToggle" class="dark-toggle" aria-label="Dark mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- ===== HEADER ===== -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div class="logo-pulse"></div>
+                    </div>
+                    <div>
+                        <h1>Fakultetim</h1>
+                        <span>Ilm-fan markazi</span>
+                    </div>
+                </div>
+                
+                <button class="hamburger" id="hamburger" aria-label="Menyu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <nav id="navbar">
+                    <ul>
+                        <li><a href="#home" class="active"><i class="fas fa-home"></i> Bosh sahifa</a></li>
+                        <li><a href="#about"><i class="fas fa-info-circle"></i> Biz haqimizda</a></li>
+                        <li><a href="#faculties"><i class="fas fa-graduation-cap"></i> Yo'nalishlar</a></li>
+                        <li><a href="#gallery"><i class="fas fa-images"></i> Galereya</a></li>
+                        <li><a href="#news"><i class="fas fa-newspaper"></i> Yangiliklar</a></li>
+                        <li><a href="#contact"><i class="fas fa-envelope"></i> Aloqa</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section id="home" class="hero">
+        <!-- Background Video -->
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="https://cdn.pixabay.com/video/2023/06/20/168605-841690759_large.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        
+        <!-- Animated Particles -->
+        <div class="particles" id="particles"></div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge animated-badge">
+                        <i class="fas fa-star"></i> O'zbekistonning №1 IT fakulteti
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="text-gradient">Sun'iy intellekt</span>
+                        <br>va raqamli texnologiyalar
+                    </h1>
+                    <p class="hero-desc">Zamonaviy IT yo'nalishlari va kelajak kasblari markazi. 
+                    AI, Machine Learning, Dasturiy injiniring va boshqa sohalar bo'yicha ta'lim oling.</p>
+                    <div class="hero-buttons">
+                        <a href="#faculties" class="btn btn-primary btn-glow">
+                            <i class="fas fa-graduation-cap"></i> Yo'nalishlar
+                            <span class="btn-ripple"></span>
+                        </a>
+                        <a href="#about" class="btn btn-secondary">
+                            <i class="fas fa-play-circle"></i> Ko'proq
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat" data-aos="fade-up" data-aos-delay="300">
+                            <span class="number" data-count="15">0</span>
+                            <span class="label">Yo'nalish</span>
+                        </div>
+                        <div class="hero-stat" data-aos="fade-up" data-aos-delay="400">
+                            <span class="number" data-count="1200">0</span>
+                            <span class="label">Talaba</span>
+                        </div>
+                        <div class="hero-stat" data-aos="fade-up" data-aos-delay="500">
+                            <span class="number" data-count="98">0</span>
+                            <span class="label">Bitiruvchi</span>
+                        </div>
+                        <div class="hero-stat" data-aos="fade-up" data-aos-delay="600">
+                            <span class="number" data-count="50">0</span>
+                            <span class="label">Xalqaro sovrin</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-3d-container">
+                        <div class="hero-3d">
+                            <div class="orbit">
+                                <div class="orbit-circle"></div>
+                                <div class="orbit-circle" style="width: 70%; height: 70%; animation-duration: 12s;"></div>
+                                <div class="orbit-circle" style="width: 40%; height: 40%; animation-duration: 8s;"></div>
+                                <div class="orbit-icon" style="top: 0; left: 50%; transform: translateX(-50%); animation-delay: 0s;">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div class="orbit-icon" style="bottom: 0; left: 50%; transform: translateX(-50%); animation-delay: 1.5s;">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <div class="orbit-icon" style="top: 50%; left: 0; transform: translateY(-50%); animation-delay: 3s;">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="orbit-icon" style="top: 50%; right: 0; transform: translateY(-50%); animation-delay: 4.5s;">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <div class="orbit-icon" style="top: 15%; right: 15%; animation-delay: 2s;">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="orbit-icon" style="bottom: 15%; left: 15%; animation-delay: 3.5s;">
+                                    <i class="fas fa-cloud"></i>
+                                </div>
+                                <div class="orbit-center">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag"><i class="fas fa-info-circle"></i> Biz haqimizda</span>
+                <h2 class="section-title">Fakultet haqida <span>qisqacha</span></h2>
+                <p class="section-subtitle">Sun'iy intellekt va raqamli texnologiyalar fakulteti haqida ma'lumot</p>
+            </div>
+            
+            <div class="about-grid">
+                <div class="about-text" data-aos="fade-right">
+                    <div class="about-number">2010</div>
+                    <h3>15 yillik <span>tajriba</span></h3>
+                    <p>
+                        <strong>Sun'iy intellekt va raqamli texnologiyalar fakulteti</strong> 
+                        2010-yilda tashkil etilgan bo'lib, bugungi kunda O'zbekistondagi 
+                        eng ilg'or IT-ta'lim markazlaridan biridir.
+                    </p>
+                    <p>
+                        Fakultetimizda zamonaviy laboratoriyalar, tajribali professor-o'qituvchilar 
+                        va xalqaro hamkorlikdagi ta'lim dasturlari mavjud. Bitiruvchilarimiz 
+                        dunyoning yetakchi kompaniyalarida faoliyat yuritmoqda.
+                    </p>
+                    <div class="about-features">
+                        <div class="feature-item" data-aos="fade-up" data-aos-delay="100">
+                            <i class="fas fa-certificate"></i>
+                            <span>Xalqaro sertifikat</span>
+                        </div>
+                        <div class="feature-item" data-aos="fade-up" data-aos-delay="200">
+                            <i class="fas fa-flask"></i>
+                            <span>Zamonaviy laboratoriya</span>
+                        </div>
+                        <div class="feature-item" data-aos="fade-up" data-aos-delay="300">
+                            <i class="fas fa-users"></i>
+                            <span>500+ ish beruvchi</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual" data-aos="fade-left">
+                    <div class="about-card" data-aos="flip-up" data-aos-delay="100">
+                        <div class="about-card-icon"><i class="fas fa-university"></i></div>
+                        <h4>15+ yillik tajriba</h4>
+                        <p>Fakultetimiz 2010-yildan buyon faoliyat yuritadi</p>
+                    </div>
+                    <div class="about-card" data-aos="flip-up" data-aos-delay="200">
+                        <div class="about-card-icon" style="background: rgba(79,195,247,0.15);"><i class="fas fa-globe" style="color: #4fc3f7;"></i></div>
+                        <h4>Xalqaro hamkorlik</h4>
+                        <p>20+ xorijiy universitet bilan aloqalar</p>
+                    </div>
+                    <div class="about-card" data-aos="flip-up" data-aos-delay="300">
+                        <div class="about-card-icon" style="background: rgba(255,193,7,0.15);"><i class="fas fa-trophy" style="color: #ffc107;"></i></div>
+                        <h4>50+ g'oliblik</h4>
+                        <p>Xalqaro olimpiadalar va hackathonlar</p>
+                    </div>
+                    <div class="about-card" data-aos="flip-up" data-aos-delay="400">
+                        <div class="about-card-icon" style="background: rgba(76,175,80,0.15);"><i class="fas fa-rocket" style="color: #4caf50;"></i></div>
+                        <h4>Startap inkubator</h4>
+                        <p>30+ muvaffaqiyatli startap</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FACULTIES ===== -->
+    <section id="faculties">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag"><i class="fas fa-graduation-cap"></i> Yo'nalishlar</span>
+                <h2 class="section-title">Bizning <span>yo'nalishlar</span></h2>
+                <p class="section-subtitle">Fakultetimizda o'qitiladigan asosiy yo'nalishlar</p>
+            </div>
+
+            <div class="faculty-search" data-aos="fade-up">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchFaculty" placeholder="Yo'nalish qidirish...">
+                <span class="search-shortcut"><kbd>Ctrl</kbd> + <kbd>K</kbd></span>
+            </div>
+
+            <div class="faculty-grid" id="facultyGrid">
+                <div class="faculty-card" data-name="suniy intellekt" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="faculty-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Sun'iy intellekt</h3>
+                    <p>AI, Machine Learning, Deep Learning, Neyron tarmoqlar va tabiiy tilni qayta ishlash.</p>
+                    <div class="faculty-meta">
+                        <span><i class="far fa-clock"></i> 4 yil</span>
+                        <span><i class="fas fa-book"></i> 60 kredit</span>
+                    </div>
+                    <span class="faculty-tag">Top 1</span>
+                    <div class="faculty-hover">
+                        <i class="fas fa-arrow-right"></i> Batafsil
+                    </div>
+                </div>
+
+                <div class="faculty-card" data-name="dasturiy injiniring" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="faculty-icon"><i class="fas fa-code"></i></div>
+                    <h3>Dasturiy injiniring</h3>
+                    <p>Web va mobil dasturlar yaratish, tizim arxitekturasi, DevOps va Agile metodologiyalar.</p>
+                    <div class="faculty-meta">
+                        <span><i class="far fa-clock"></i> 4 yil</span>
+                        <span><i class="fas fa-book"></i> 60 kredit</span>
+                    </div>
+                    <span class="faculty-tag">Ommabop</span>
+                    <div class="faculty-hover">
+                        <i class="fas fa-arrow-right"></i> Batafsil
+                    </div>
+                </div>
+
+                <div class="faculty-card" data-name="axborot tizimlari" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="faculty-icon"><i class="fas fa-database"></i></div>
+                    <h3>Axborot tizimlari</h3>
+                    <p>Ma'lumotlar bazalari, biznes-intellekt, ERP tizimlar va ma'lumotlar xavfsizligi.</p>
+                    <div class="faculty-meta">
+                        <span><i class="far fa-clock"></i> 4 yil</span>
+                        <span><i class="fas fa-book"></i> 60 kredit</span>
+                    </div>
+                    <span class="faculty-tag">Biznes</span>
+                    <div class="faculty-hover">
+                        <i class="fas fa-arrow-right"></i> Batafsil
+                    </div>
+                </div>
+
+                <div class="faculty-card" data-name="kiberxavfsizlik" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="faculty-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Kiberxavfsizlik</h3>
+                    <p>Tarmoq xavfsizligi, kriptografiya, penetratsion testlar va axborot himoyasi.</p>
+                    <div class="faculty-meta">
+                        <span><i class="far fa-clock"></i> 4 yil</span>
+                        <span><i class="fas fa-book"></i> 60 kredit</span>
+                    </div>
+                    <span class="faculty-tag">Xavfsiz</span>
+                    <div class="faculty-hover">
+                        <i class="fas fa-arrow-right"></i> Batafsil
+                    </div>
+                </div>
+
+                <div class="faculty-card" data-name="ma'lumotlar fani" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="faculty-icon"><i class="fas fa-chart-bar"></i></div>
+                    <h3>Ma'lumotlar fani</h3>
+                    <p>Big Data, analitika, vizualizatsiya, statistik modellashtirish va Python.</p>
+                    <div class="faculty-meta">
+                        <span><i class="far fa-clock"></i> 4 yil</span>
+                        <span><i class="fas fa-book"></i> 60 kredit</span>
+                    </div>
+                    <span class="faculty-tag">Data</span>
+                    <div class="faculty-hover">
+                        <i class="fas fa-arrow-right"></i> Batafsil
+                    </div>
+                </div>
+
+                <div class="faculty-card" data-name="bulut texnologiyalari" data-aos="zoom-in" data-aos-delay="600">
+                    <div class="faculty-icon"><i class="fas fa-cloud"></i></div>
+                    <h3>Bulut texnologiyalari</h3>
+                    <p>AWS, Azure, Google Cloud, serverless arxitektura va DevOps amaliyotlari.</p>
+                    <div class="faculty-meta">
+                        <span><i class="far fa-clock"></i> 4 yil</span>
+                        <span><i class="fas fa-book"></i> 60 kredit</span>
+                    </div>
+                    <span class="faculty-tag">Cloud</span>
+                    <div class="faculty-hover">
+                        <i class="fas fa-arrow-right"></i> Batafsil
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag"><i class="fas fa-images"></i> Galereya</span>
+                <h2 class="section-title">Fakultet <span>hayoti</span></h2>
+                <p class="section-subtitle">Fakultetimizdan fotosuratlar va videolar</p>
+            </div>
+
+            <div class="swiper gallery-swiper" data-aos="zoom-in">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide gallery-item">
+                        <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=800&h=500&fit=crop" alt="Universitet">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-university"></i>
+                            <span>Universitet binosi</span>
+                        </div>
+                    </div>
+                    <div class="swiper-slide gallery-item">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&h=500&fit=crop" alt="Talabalar">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-users"></i>
+                            <span>Talabalar hayoti</span>
+                        </div>
+                    </div>
+                    <div class="swiper-slide gallery-item">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=500&fit=crop" alt="Laboratoriya">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-flask"></i>
+                            <span>Zamonaviy laboratoriya</span>
+                        </div>
+                    </div>
+                    <div class="swiper-slide gallery-item">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&h=500&fit=crop" alt="Kutubxona">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-book"></i>
+                            <span>Kutubxona</span>
+                        </div>
+                    </div>
+                    <div class="swiper-slide gallery-item">
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&h=500&fit=crop" alt="Konferensiya">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-microphone"></i>
+                            <span>Konferensiya zali</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"><i class="fas fa-chevron-right"></i></div>
+                <div class="swiper-button-prev"><i class="fas fa-chevron-left"></i></div>
+            </div>
+
+            <div class="video-section" data-aos="fade-up">
+                <div class="video-wrapper">
+                    <video controls poster="https://images.unsplash.com/photo-1562774053-701939374585?w=800&h=450&fit=crop">
+                        <source src="https://cdn.pixabay.com/video/2023/06/20/168605-841690759_large.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="video-info">
+                    <span class="video-badge"><i class="fas fa-play"></i> Video</span>
+                    <h3>Fakultetimiz haqida video</h3>
+                    <p>Fakultetimizning zamonaviy binolari, laboratoriyalari va talabalar hayoti haqida qisqa video.</p>
+                    <a href="#" class="btn btn-primary" style="display: inline-flex;">
+                        <i class="fas fa-play"></i> Ko'proq videolar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NEWS ===== -->
+    <section id="news">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag"><i class="fas fa-newspaper"></i> Yangiliklar</span>
+                <h2 class="section-title">So'nggi <span>yangiliklar</span></h2>
+                <p class="section-subtitle">Fakultet hayotidan eng so'nggi yangiliklar</p>
+            </div>
+
+            <div class="news-grid">
+                <div class="news-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=400&h=250&fit=crop" alt="AI laboratoriya">
+                        <span class="news-badge"><i class="fas fa-bolt"></i> Yangi</span>
+                        <div class="news-date-badge">15 Avgust</div>
+                    </div>
+                    <div class="news-content">
+                        <h4>AI laboratoriyada yangi kurs ochildi</h4>
+                        <p>Sun'iy intellekt laboratoriyasida "Deep Learning va Neyron tarmoqlar" yangi kursi ishga tushirildi.</p>
+                        <a href="#" class="news-readmore">Batafsil <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="news-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400&h=250&fit=crop" alt="Hackathon">
+                        <span class="news-badge" style="background: #ff9800;"><i class="fas fa-trophy"></i> Musobaqa</span>
+                        <div class="news-date-badge">10 Avgust</div>
+                    </div>
+                    <div class="news-content">
+                        <h4>Hackathon g'oliblari taqdirlandi</h4>
+                        <p>Dasturlash bo'yicha o'tkazilgan hackathon tanlovida 20 ta jamoa ishtirok etdi.</p>
+                        <a href="#" class="news-readmore">Batafsil <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="news-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&h=250&fit=crop" alt="Konferensiya">
+                        <span class="news-badge" style="background: #2196f3;"><i class="fas fa-globe"></i> Xalqaro</span>
+                        <div class="news-date-badge">5 Avgust</div>
+                    </div>
+                    <div class="news-content">
+                        <h4>Xalqaro konferensiya bo'lib o'tdi</h4>
+                        <p>"Raqamli transformatsiya" mavzusidagi xalqaro konferensiya fakultetimizda o'tkazildi.</p>
+                        <a href="#" class="news-readmore">Batafsil <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section id="testimonials">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag"><i class="fas fa-quote-right"></i> Fikrlar</span>
+                <h2 class="section-title">Talabalar <span>fikrlari</span></h2>
+                <p class="section-subtitle">Bitiruvchilarimiz va talabalarimiz biz haqimizda</p>
+            </div>
+
+            <div class="testimonial-grid">
+                <div class="testimonial-card" data-aos="flip-left" data-aos-delay="100">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">
+                            <img src="https://ui-avatars.com/api/?name=Sardor+Alimov&background=1a73e8&color=fff&size=50" alt="Sardor Alimov">
+                        </div>
+                        <div>
+                            <h4>Sardor Alimov</h4>
+                            <span>Bitiruvchi 2025, Google</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <blockquote>"Fakultetda olgan bilimlarim tufayli hozirda Google kompaniyasida ishlayman. O'qituvchilar va laboratoriya sharoitlari ajoyib!"</blockquote>
+                    <div class="testimonial-icon">
+                        <i class="fas fa-quote-right"></i>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-aos="flip-left" data-aos-delay="200">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">
+                            <img src="https://ui-avatars.com/api/?name=Madina+Rustamova&background=4fc3f7&color=fff&size=50" alt="Madina Rustamova">
+                        </div>
+                        <div>
+                            <h4>Madina Rustamova</h4>
+                            <span>3-kurs talabasi</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <blockquote>"Sun'iy intellekt yo'nalishi bo'yicha eng yaxshi fakultet. Amaliy mashg'ulotlar va loyihalar juda foydali."</blockquote>
+                    <div class="testimonial-icon">
+                        <i class="fas fa-quote-right"></i>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-aos="flip-left" data-aos-delay="300">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">
+                            <img src="https://ui-avatars.com/api/?name=Javohir+Xayrullayev&background=ffc107&color=fff&size=50" alt="Javohir Xayrullayev">
+                        </div>
+                        <div>
+                            <h4>Javohir Xayrullayev</h4>
+                            <span>Bitiruvchi 2024</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <blockquote>"Kiberxavfsizlik yo'nalishida o'qiganimdan xursandman. Hozirda o'z startapimni yuritaman."</blockquote>
+                    <div class="testimonial-icon">
+                        <i class="fas fa-quote-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PARTNERS ===== -->
+    <section id="partners">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag"><i class="fas fa-handshake"></i> Hamkorlar</span>
+                <h2 class="section-title">Bizning <span>hamkorlar</span></h2>
+            </div>
+            <div class="partner-logos" data-aos="zoom-in">
+                <div class="partner-item"><i class="fab fa-google"></i> Google</div>
+                <div class="partner-item"><i class="fab fa-microsoft"></i> Microsoft</div>
+                <div class="partner-item"><i class="fab fa-amazon"></i> Amazon</div>
+                <div class="partner-item"><i class="fab fa-ibm"></i> IBM</div>
+                <div class="partner-item"><i class="fas fa-building"></i> EPAM</div>
+                <div class="partner-item"><i class="fas fa-wifi"></i> Uztelecom</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LOCATION ===== -->
+    <section id="location">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag"><i class="fas fa-map-marker-alt"></i> Manzil</span>
+                <h2 class="section-title">Bizni <span>toping</span></h2>
+                <p class="section-subtitle">Fakultetimizga tashrif buyuring</p>
+            </div>
+
+            <div class="location-wrapper" data-aos="zoom-in">
+                <div class="location-map">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d95978.0514234383!2d69.20131487150344!3d41.29319589451167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8b0a8a9f8b6f%3A0x7e5a8b2f8a9f6b8f!2sTashkent!5e0!3m2!1sen!2s!4v1700000000000" 
+                        width="100%" 
+                        height="400" 
+                        style="border:0; border-radius: 20px;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+                <div class="location-info">
+                    <div class="location-card" data-aos="fade-left" data-aos-delay="100">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Manzil</strong>
+                            <p>Toshkent sh., Universitet ko'chasi 15</p>
+                        </div>
+                    </div>
+                    <div class="location-card" data-aos="fade-left" data-aos-delay="200">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <strong>Telefon</strong>
+                            <p>+998 71 123-45-67</p>
+                        </div>
+                    </div>
+                    <div class="location-card" data-aos="fade-left" data-aos-delay="300">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email</strong>
+                            <p>info@fakultetim.uz</p>
+                        </div>
+                    </div>
+                    <div class="location-card" data-aos="fade-left" data-aos-delay="400">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Ish vaqti</strong>
+                            <p>Dushanba-Juma: 9:00 - 18:00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag"><i class="fas fa-envelope"></i> Aloqa</span>
+                <h2 class="section-title">Biz bilan <span>bog'laning</span></h2>
+                <p class="section-subtitle">Savollaringiz bo'lsa, bizga yozing</p>
+            </div>
+
+            <div class="contact-wrapper">
+                <div class="contact-info" data-aos="fade-right">
+                    <div class="contact-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4>Manzil</h4>
+                            <p>Toshkent sh., Universitet ko'chasi 15</p>
+                        </div>
+                    </div>
+                    <div class="contact-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="contact-icon" style="background: rgba(79,195,247,0.15);"><i class="fas fa-phone-alt" style="color: #4fc3f7;"></i></div>
+                        <div>
+                            <h4>Telefon</h4>
+                            <p>+998 71 123-45-67</p>
+                        </div>
+                    </div>
+                    <div class="contact-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="contact-icon" style="background: rgba(255,193,7,0.15);"><i class="fas fa-envelope" style="color: #ffc107;"></i></div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@fakultetim.uz</p>
+                        </div>
+                    </div>
+                    <div class="contact-card" data-aos="fade-up" data-aos-delay="400">
+                        <div class="contact-icon" style="background: rgba(76,175,80,0.15);"><i class="fab fa-telegram" style="color: #4caf50;"></i></div>
+                        <div>
+                            <h4>Telegram</h4>
+                            <p>@fakultetim_bot</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="contactForm" class="contact-form" data-aos="fade-left">
+                    <div class="form-row">
+                        <div class="form-group" data-aos="fade-up" data-aos-delay="100">
+                            <label><i class="fas fa-user"></i> Ismingiz</label>
+                            <input type="text" id="name" placeholder="Ismingizni kiriting" required>
+                        </div>
+                        <div class="form-group" data-aos="fade-up" data-aos-delay="150">
+                            <label><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" id="email" placeholder="Email manzilingiz" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" data-aos="fade-up" data-aos-delay="200">
+                        <label><i class="fas fa-phone"></i> Telefon</label>
+                        <input type="tel" id="phone" placeholder="+998 90 123-45-67">
+                    </div>
+                    
+                    <div class="form-group" data-aos="fade-up" data-aos-delay="250">
+                        <label><i class="fas fa-tag"></i> Mavzu</label>
+                        <select id="subject">
+                            <option value="general">Umumiy savol</option>
+                            <option value="admission">Qabul</option>
+                            <option value="study">O'qish</option>
+                            <option value="partnership">Hamkorlik</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" data-aos="fade-up" data-aos-delay="300">
+                        <label><i class="fas fa-comment"></i> Xabaringiz</label>
+                        <textarea id="message" placeholder="Xabaringizni yozing..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit" data-aos="fade-up" data-aos-delay="350">
+                        <i class="fas fa-paper-plane"></i> Xabar yuborish
+                        <span class="btn-ripple"></span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div>
+                            <h1>Fakultetim</h1>
+                            <span>Ilm-fan markazi</span>
+                        </div>
+                    </div>
+                    <p>Sun'iy intellekt va raqamli texnologiyalar fakulteti — kelajak kasblari markazi.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Fakultet</h4>
+                    <ul>
+                        <li><a href="#about"><i class="fas fa-chevron-right"></i> Biz haqimizda</a></li>
+                        <li><a href="#faculties"><i class="fas fa-chevron-right"></i> Yo'nalishlar</a></li>
+                        <li><a href="#news"><i class="fas fa-chevron-right"></i> Yangiliklar</a></li>
+                        <li><a href="#gallery"><i class="fas fa-chevron-right"></i> Galereya</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Talabalar</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Qabul</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Jadval</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Biblioteka</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Portfolio</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Yordam</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Aloqa</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Xavfsizlik</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Shartlar</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 <span>Fakultetim</span> | Barcha huquqlar himoyalangan</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Maxfiylik</a>
+                    <a href="#">Shartlar</a>
+                    <a href="#">Cookie</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== BACK TO TOP ===== -->
+    <button id="backToTop" class="back-to-top" aria-label="Yuqoriga qaytish">
+        <i class="fas fa-arrow-up"></i>
+        <div class="back-to-top-ring"></div>
+    </button>
+
+    <!-- ===== MODAL ===== -->
+    <div id="modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-icon"><i class="fas fa-brain"></i></div>
+            <h3 id="modalTitle">Yo'nalish nomi</h3>
+            <p id="modalDesc">Bu yerda batafsil ma'lumot bo'ladi.</p>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="closeModal()">
+                    <i class="fas fa-check"></i> Tushunarli
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="assets/script.js"></script>
+</body>
+</html>
