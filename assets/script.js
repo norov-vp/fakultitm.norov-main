@@ -1,5 +1,5 @@
 // =============================================
-//      FAKULTETIM - Professional JavaScript
+//      SAMDU FAKULTET - JavaScript
 // =============================================
 
 (function() {
@@ -7,7 +7,6 @@
 
     // ---------- DOM REFERENCES ----------
     const preloader = document.getElementById('preloader');
-    const preloaderProgress = document.getElementById('preloaderProgress');
     const header = document.getElementById('header');
     const hamburger = document.getElementById('hamburger');
     const navbar = document.getElementById('navbar');
@@ -22,6 +21,8 @@
     const modalTitle = document.getElementById('modalTitle');
     const modalDesc = document.getElementById('modalDesc');
     const darkToggle = document.getElementById('darkModeToggle');
+    const langToggle = document.getElementById('langToggle');
+    const langLabel = document.getElementById('langLabel');
     const particlesContainer = document.getElementById('particles');
 
     // ---------- PRELOADER ----------
@@ -67,6 +68,50 @@
         darkToggle.innerHTML = theme === 'dark' 
             ? '<i class="fas fa-moon"></i>' 
             : '<i class="fas fa-sun"></i>';
+    }
+
+    // ---------- LANGUAGE ----------
+    const languages = ['uz', 'ru', 'en'];
+    let currentLang = localStorage.getItem('lang') || 'uz';
+    setLanguage(currentLang);
+
+    langToggle.addEventListener('click', () => {
+        const currentIndex = languages.indexOf(currentLang);
+        const nextIndex = (currentIndex + 1) % languages.length;
+        currentLang = languages[nextIndex];
+        localStorage.setItem('lang', currentLang);
+        setLanguage(currentLang);
+    });
+
+    function setLanguage(lang) {
+        // Update label
+        langLabel.textContent = lang.toUpperCase();
+        
+        // Hide all language elements
+        document.querySelectorAll('[data-lang]').forEach(el => {
+            el.style.display = 'none';
+        });
+        
+        // Show selected language elements
+        document.querySelectorAll(`[data-lang="${lang}"]`).forEach(el => {
+            el.style.display = '';
+        });
+        
+        // Update placeholders
+        document.querySelectorAll('[data-lang-placeholder-uz], [data-lang-placeholder-ru], [data-lang-placeholder-en]').forEach(el => {
+            const placeholder = el.getAttribute(`data-lang-placeholder-${lang}`);
+            if (placeholder) {
+                el.placeholder = placeholder;
+            }
+        });
+        
+        // Update select options
+        document.querySelectorAll('select option').forEach(option => {
+            const text = option.getAttribute(`data-lang-${lang}`);
+            if (text) {
+                option.textContent = text;
+            }
+        });
     }
 
     // ---------- SCROLL PROGRESS ----------
@@ -177,7 +222,7 @@
     // ---------- FACULTY MODAL ----------
     const facultyDetails = {
         'suniy intellekt': {
-            title: '🤖 Sun\'iy intellekt',
+            title: '🧠 Sun\'iy intellekt',
             desc: 'Bu yo\'nalishda sun\'iy intellekt, machine learning, deep learning, neyron tarmoqlar va tabiiy tilni qayta ishlash texnologiyalari o\'rgatiladi. Bitiruvchilar AI muhandislari, ma\'lumotlar olimlari va tadqiqotchilar sifatida faoliyat yuritadilar.'
         },
         'dasturiy injiniring': {
@@ -231,11 +276,11 @@
 
     // ---------- ANIMATED STATS ----------
     function animateStats() {
-        const stats = document.querySelectorAll('.hero-stat .number, .stat-number');
+        const stats = document.querySelectorAll('.hero-stat .number');
         if (!stats.length) return;
         
         const triggerPoint = window.scrollY + window.innerHeight;
-        const statsSection = document.querySelector('.hero-stats') || document.querySelector('#about');
+        const statsSection = document.querySelector('.hero-stats');
         if (!statsSection) return;
         
         const sectionTop = statsSection.getBoundingClientRect().top + window.scrollY;
@@ -385,10 +430,10 @@
     }
 
     // ---------- CONSOLE ----------
-    console.log('%c🎓 Fakultetim v4.0 Pro', 'font-size:28px; font-weight:bold; color:#4fc3f7;');
+    console.log('%c🎓 SamDU Fakultet v5.0 Pro', 'font-size:28px; font-weight:bold; color:#00d4ff;');
     console.log('%c🏛️ Sun\'iy intellekt va raqamli texnologiyalar fakulteti', 'font-size:16px; color:#888;');
-    console.log('%c💻 Professional veb-sayt | 2026', 'font-size:12px; color:#666;');
-    console.log('%c🚀 Kelajak kasblari markazi', 'font-size:14px; color:#4fc3f7;');
+    console.log('%c💻 Samarqand Davlat Universiteti', 'font-size:14px; color:#666;');
+    console.log('%c🚀 Kelajak kasblari markazi', 'font-size:14px; color:#00d4ff;');
 
     // ---------- PREVENT EMPTY LINKS ----------
     document.querySelectorAll('a[href="#"]').forEach(link => {
