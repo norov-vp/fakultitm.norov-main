@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -43,20 +43,6 @@
 
     <!-- ===== PROGRESS BAR ===== -->
     <div id="progress-bar"></div>
-
-    <!-- ===== CONTROLS ===== -->
-    <div class="controls">
-        <!-- Dark Mode Toggle -->
-        <button id="darkModeToggle" class="control-btn" aria-label="Dark mode">
-            <i class="fas fa-moon"></i>
-        </button>
-        
-        <!-- Language Toggle -->
-        <button id="langToggle" class="control-btn" aria-label="Language">
-            <i class="fas fa-globe"></i>
-            <span id="langLabel">UZ</span>
-        </button>
-    </div>
 
     <!-- ===== HEADER ===== -->
     <header id="header">
@@ -532,7 +518,7 @@
                 <div class="news-card" data-aos="fade-up" data-aos-delay="200">
                     <div class="news-image">
                         <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400&h=250&fit=crop" alt="Hackathon">
-                        <span class="news-badge" style="background: #ff9800;"><i class="fas fa-trophy"></i> <span data-lang="uz">Musobaqa</span><span data-lang="ru" style="display:none;">Соревнование</span><span data-lang="en" style="display:none;">Competition</span></span>
+                        <span class="news-badge" style="background: #dc2626;"><i class="fas fa-trophy"></i> <span data-lang="uz">Musobaqa</span><span data-lang="ru" style="display:none;">Соревнование</span><span data-lang="en" style="display:none;">Competition</span></span>
                         <div class="news-date-badge">10 Avgust 2026</div>
                     </div>
                     <div class="news-content">
@@ -549,7 +535,7 @@
                 <div class="news-card" data-aos="fade-up" data-aos-delay="300">
                     <div class="news-image">
                         <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&h=250&fit=crop" alt="Konferensiya">
-                        <span class="news-badge" style="background: #2196f3;"><i class="fas fa-globe"></i> <span data-lang="uz">Xalqaro</span><span data-lang="ru" style="display:none;">Международный</span><span data-lang="en" style="display:none;">International</span></span>
+                        <span class="news-badge" style="background: #2563eb;"><i class="fas fa-globe"></i> <span data-lang="uz">Xalqaro</span><span data-lang="ru" style="display:none;">Международный</span><span data-lang="en" style="display:none;">International</span></span>
                         <div class="news-date-badge">5 Avgust 2026</div>
                     </div>
                     <div class="news-content">
@@ -581,7 +567,7 @@
                 <div class="testimonial-card" data-aos="flip-left" data-aos-delay="100">
                     <div class="testimonial-header">
                         <div class="testimonial-avatar">
-                            <img src="https://ui-avatars.com/api/?name=Sardor+Alimov&background=00d4ff&color=fff&size=50" alt="Sardor Alimov">
+                            <img src="https://ui-avatars.com/api/?name=Sardor+Alimov&background=dc2626&color=fff&size=50" alt="Sardor Alimov">
                         </div>
                         <div>
                             <h4>Sardor Alimov</h4>
@@ -600,7 +586,7 @@
                 <div class="testimonial-card" data-aos="flip-left" data-aos-delay="200">
                     <div class="testimonial-header">
                         <div class="testimonial-avatar">
-                            <img src="https://ui-avatars.com/api/?name=Madina+Rustamova&background=ff6b6b&color=fff&size=50" alt="Madina Rustamova">
+                            <img src="https://ui-avatars.com/api/?name=Madina+Rustamova&background=dc2626&color=fff&size=50" alt="Madina Rustamova">
                         </div>
                         <div>
                             <h4>Madina Rustamova</h4>
@@ -619,7 +605,7 @@
                 <div class="testimonial-card" data-aos="flip-left" data-aos-delay="300">
                     <div class="testimonial-header">
                         <div class="testimonial-avatar">
-                            <img src="https://ui-avatars.com/api/?name=Javohir+Xayrullayev&background=ffd93d&color=333&size=50" alt="Javohir Xayrullayev">
+                            <img src="https://ui-avatars.com/api/?name=Javohir+Xayrullayev&background=dc2626&color=fff&size=50" alt="Javohir Xayrullayev">
                         </div>
                         <div>
                             <h4>Javohir Xayrullayev</h4>
@@ -788,6 +774,51 @@
         </div>
     </section>
 
+    <!-- ===== CONTROLS (Dark Mode + Language) ===== -->
+    <section id="controls-section">
+        <div class="container">
+            <div class="controls-wrapper" data-aos="fade-up">
+                <div class="controls-box">
+                    <div class="controls-title">
+                        <i class="fas fa-cog"></i>
+                        <span data-lang="uz">Sozlamalar</span>
+                        <span data-lang="ru" style="display:none;">Настройки</span>
+                        <span data-lang="en" style="display:none;">Settings</span>
+                    </div>
+                    <div class="controls-group">
+                        <!-- Dark Mode -->
+                        <div class="control-item">
+                            <span class="control-label">
+                                <i class="fas fa-moon"></i>
+                                <span data-lang="uz">Qorong'u rejim</span>
+                                <span data-lang="ru" style="display:none;">Темный режим</span>
+                                <span data-lang="en" style="display:none;">Dark Mode</span>
+                            </span>
+                            <button id="darkModeToggle" class="toggle-btn">
+                                <span class="toggle-slider"></span>
+                            </button>
+                        </div>
+                        
+                        <!-- Language -->
+                        <div class="control-item">
+                            <span class="control-label">
+                                <i class="fas fa-globe"></i>
+                                <span data-lang="uz">Til</span>
+                                <span data-lang="ru" style="display:none;">Язык</span>
+                                <span data-lang="en" style="display:none;">Language</span>
+                            </span>
+                            <div class="lang-buttons">
+                                <button class="lang-btn active" data-lang="uz">UZ</button>
+                                <button class="lang-btn" data-lang="ru">RU</button>
+                                <button class="lang-btn" data-lang="en">EN</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- ===== FOOTER ===== -->
     <footer>
         <div class="container">
@@ -893,6 +924,6 @@
     <!-- ===== SCRIPTS ===== -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="assets/script.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>

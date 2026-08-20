@@ -21,8 +21,7 @@
     const modalTitle = document.getElementById('modalTitle');
     const modalDesc = document.getElementById('modalDesc');
     const darkToggle = document.getElementById('darkModeToggle');
-    const langToggle = document.getElementById('langToggle');
-    const langLabel = document.getElementById('langLabel');
+    const langBtns = document.querySelectorAll('.lang-btn');
     const particlesContainer = document.getElementById('particles');
 
     // ---------- PRELOADER ----------
@@ -37,7 +36,7 @@
     // ---------- PARTICLES ----------
     function initParticles() {
         if (!particlesContainer) return;
-        const count = 50;
+        const count = 40;
         for (let i = 0; i < count; i++) {
             const particle = document.createElement('div');
             particle.className = 'particle';
@@ -55,19 +54,21 @@
     // ---------- DARK MODE ----------
     const currentTheme = localStorage.getItem('theme') || 'dark';
     document.documentElement.setAttribute('data-theme', currentTheme);
-    updateDarkIcon(currentTheme);
+    updateDarkToggle(currentTheme);
 
-    darkToggle.addEventListener('click', () => {
+    darkToggle.addEventListener('click', function() {
         const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
-        updateDarkIcon(theme);
+        updateDarkToggle(theme);
     });
 
-    function updateDarkIcon(theme) {
-        darkToggle.innerHTML = theme === 'dark' 
-            ? '<i class="fas fa-moon"></i>' 
-            : '<i class="fas fa-sun"></i>';
+    function updateDarkToggle(theme) {
+        if (theme === 'dark') {
+            darkToggle.classList.add('active');
+        } else {
+            darkToggle.classList.remove('active');
+        }
     }
 
     // ---------- LANGUAGE ----------
@@ -75,18 +76,18 @@
     let currentLang = localStorage.getItem('lang') || 'uz';
     setLanguage(currentLang);
 
-    langToggle.addEventListener('click', () => {
-        const currentIndex = languages.indexOf(currentLang);
-        const nextIndex = (currentIndex + 1) % languages.length;
-        currentLang = languages[nextIndex];
-        localStorage.setItem('lang', currentLang);
-        setLanguage(currentLang);
+    langBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const lang = this.dataset.lang;
+            langBtns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            currentLang = lang;
+            localStorage.setItem('lang', lang);
+            setLanguage(lang);
+        });
     });
 
     function setLanguage(lang) {
-        // Update label
-        langLabel.textContent = lang.toUpperCase();
-        
         // Hide all language elements
         document.querySelectorAll('[data-lang]').forEach(el => {
             el.style.display = 'none';
@@ -361,7 +362,7 @@
             transform: 'translateX(-50%)',
             padding: '14px 30px',
             borderRadius: '12px',
-            background: type === 'success' ? '#4caf50' : '#f44336',
+            background: type === 'success' ? '#22c55e' : '#dc2626',
             color: '#fff',
             fontWeight: '600',
             fontSize: '0.95rem',
@@ -430,10 +431,10 @@
     }
 
     // ---------- CONSOLE ----------
-    console.log('%c🎓 SamDU Fakultet v5.0 Pro', 'font-size:28px; font-weight:bold; color:#00d4ff;');
+    console.log('%c🔴 SamDU Fakultet v6.0 Pro', 'font-size:28px; font-weight:bold; color:#dc2626;');
     console.log('%c🏛️ Sun\'iy intellekt va raqamli texnologiyalar fakulteti', 'font-size:16px; color:#888;');
     console.log('%c💻 Samarqand Davlat Universiteti', 'font-size:14px; color:#666;');
-    console.log('%c🚀 Kelajak kasblari markazi', 'font-size:14px; color:#00d4ff;');
+    console.log('%c🚀 Kelajak kasblari markazi', 'font-size:14px; color:#dc2626;');
 
     // ---------- PREVENT EMPTY LINKS ----------
     document.querySelectorAll('a[href="#"]').forEach(link => {
